@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans/wght.css";
+
+@theme {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f4f6f7;
+  --color-surface: #ffffff;
+  --color-ink: #17232d;
+  --color-muted: #566573;
+  --color-line: #dce2e6;
+  --color-field: #87949f;
+  --color-brand: #0b5a6b;
+  --color-brand-dark: #08424f;
+  --color-brand-soft: #e4f0f2;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-warn: #8a5300;
+  --color-warn-soft: #fdf3dc;
+  --color-ok: #1b6b3a;
+  --color-ok-soft: #e5f4ea;
+}
+
+@layer base {
+  html { background: var(--color-canvas); color: var(--color-ink); }
+  body { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
+  button:not(:disabled), [role="option"], summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
