@@ -17,7 +17,7 @@ export function Tabs({ label, items }: {
           <li key={href}>
             <Link href={href} aria-current={pathname === href ? "page" : undefined}
               className={cx("block border-b-2 py-2 whitespace-nowrap",
-                pathname === href ? "border-ink font-medium"
+                pathname === href ? "border-brand font-medium"
                   : "border-transparent text-muted hover:text-ink")}>
               {text}
             </Link>

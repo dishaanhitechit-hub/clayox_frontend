@@ -2,17 +2,26 @@
 @import "@fontsource-variable/public-sans/wght.css";
 
 @theme {
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.1875rem;
+  --radius-xl: 0.25rem;
+
   --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #f6f7f7;
-  --color-surface: #ffffff;
-  --color-ink: #1a2127;
-  --color-muted: #566573;
-  --color-line: #e6e9eb;
-  --color-field: #87949f;
-  --color-brand: #0b5a6b;
-  --color-brand-dark: #08424f;
-  --color-brand-soft: #e4f0f2;
+  /* Page behind the panels, title bars and table heads, and the menu. */
+  --color-page: #d9e0e6;
+  --color-band: #c5d1dc;
+  --color-menu: #20364b;
+  --color-canvas: #e7ecf0;
+  --color-surface: #f3f6f8;
+  --color-input: #ffffff;
+  --color-ink: #1b2733;
+  --color-muted: #465360;
+  --color-line: #c3cdd6;
+  --color-field: #7b8996;
+  --color-brand: #1f5082;
+  --color-brand-dark: #173d64;
+  --color-brand-soft: #d6e3ef;
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
   --color-warn: #8a5300;
@@ -22,7 +31,7 @@
 }
 
 @layer base {
-  html { background: var(--color-surface); color: var(--color-ink); }
+  html { background: var(--color-page); color: var(--color-ink); }
   body { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
   button:not(:disabled), [role="option"], summary { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }

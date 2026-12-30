@@ -23,15 +23,16 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
   caption: string; rows: T[]; columns: Column<T>[]; rowKey: (row: T) => string;
 }) {
   const look = (column: Column<T>) =>
-    cx("px-3 first:pl-0 last:pr-0", column.wide && "hidden md:table-cell", column.align === "right" && "text-right");
+    cx("px-3 first:pl-4 last:pr-4", column.wide && "hidden md:table-cell", column.align === "right" && "text-right");
+  // In a panel it reaches the edges.
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto in-data-panel:-mx-4 in-data-panel:first:-mt-4 in-data-panel:last:-mb-4">
       <table className="w-full text-left">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-line text-sm text-muted">
+          <tr className="border-b border-line bg-line/60 text-sm">
             {columns.map((column) => (
-              <th key={column.header} scope="col" className={cx("py-2 font-normal", look(column))}>
+              <th key={column.header} scope="col" className={cx("py-1.5 font-semibold", look(column))}>
                 {column.header}
               </th>
             ))}
@@ -39,9 +40,9 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="border-b border-line last:border-0">
+            <tr key={rowKey(row)} className="border-b border-line last:border-0 even:bg-canvas">
               {columns.map((column) => (
-                <td key={column.header} className={cx("py-3 align-middle", look(column))}>
+                <td key={column.header} className={cx("py-2 align-middle", look(column))}>
                   {column.cell(row)}
                 </td>
               ))}
@@ -88,16 +89,16 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
   const [showFilters, setShowFilters] = useState(filtered);
 
   return (
-    <section>
+    <section className="rounded-md border border-line bg-surface">
       {(searchLabel || withStatus || filters) && (
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 border-b border-line px-4 py-3">
         {searchLabel && (
           <SearchBox label={searchLabel} value={params.q} onChange={(q) => change({ q })} />
         )}
         {withStatus && (
           <select aria-label="Status" value={params.status}
             onChange={(event) => change({ status: event.target.value as StatusFilter })}
-            className="min-h-10 rounded-md border border-field bg-surface px-3 text-sm lg:min-h-9">
+            className="min-h-10 rounded-md border border-field bg-input px-3 text-sm lg:min-h-9">
             <option value="all">Active and inactive</option>
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
@@ -119,7 +120,7 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && data.rows.length === 0 && (
         narrowed
-          ? <p className="py-8 text-muted">Nothing matches this search.</p>
+          ? <p className="p-4 text-muted">Nothing matches this search.</p>
           : empty
       )}
       {data && data.rows.length > 0 && (
@@ -143,7 +144,7 @@ export function Pager({ page, total, pageSize, onPage }: {
   // One page needs no line about pages. A screen reader still hears how many there are.
   if (lastPage === 1) return <p aria-live="polite" className="sr-only">{total} in total</p>;
   return (
-    <nav aria-label="Pages" className="flex items-center justify-between gap-3 pt-3 text-sm text-muted">
+    <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm text-muted">
       <p aria-live="polite">{first}–{Math.min(page * pageSize, total)} of {total}</p>
       <div className="flex gap-2">
         <Button disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Previous page"
@@ -179,7 +180,7 @@ function SearchBox({ label, value, onChange }: {
       <Search className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted" aria-hidden />
       <input type="search" value={text} maxLength={100} placeholder={label}
         onChange={(event) => setText(event.target.value)}
-        className="min-h-10 w-full rounded-md border border-field bg-surface lg:min-h-9 pr-3 pl-9 text-sm placeholder:text-muted" />
+        className="min-h-10 w-full rounded-md border border-field bg-input lg:min-h-9 pr-3 pl-9 text-sm placeholder:text-muted" />
     </label>
   );
 }

@@ -25,7 +25,7 @@ export function TaskCard({ task, revisionNo }: { task: Task; revisionNo: number 
   if (actions.length === 0) return null;
   const answering = actions.includes("clarification-reply");
   return (
-    <section aria-label="Your approval" className="mb-10 rounded-lg bg-brand-soft p-4 sm:p-5">
+    <section aria-label="Your approval" className="mb-5 rounded-md border border-brand/40 bg-brand-soft p-4">
       <h2 className="font-semibold">
         {answering ? `${task.assignee.full_name} asks you a question`
           : task.status === "WAITING_REPLY" ? "Waiting for the answer to your question"

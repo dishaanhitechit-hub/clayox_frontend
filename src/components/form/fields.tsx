@@ -19,7 +19,7 @@ interface Common<T extends FieldValues> {
   optional?: boolean;
 }
 
-const INPUT = "min-h-10 w-full rounded-md border border-field bg-surface px-3 py-1.5 lg:min-h-9 "
+const INPUT = "min-h-10 w-full rounded-md border border-field bg-input px-3 py-1.5 lg:min-h-9 "
   + "placeholder:text-muted aria-invalid:border-danger disabled:bg-canvas disabled:text-muted";
 
 function Frame({ id, label, hint, error, optional, children }: {

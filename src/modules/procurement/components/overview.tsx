@@ -34,7 +34,7 @@ export function ProcurementOverview() {
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && (
         <div aria-busy={query.isPlaceholderData}>
-          <div className="mb-10 flex flex-wrap gap-x-16 gap-y-6">
+          <div className="mb-5 flex flex-wrap gap-x-16 gap-y-6">
             {seesRequisitions && (
               <Figure label="Requisitions still to order" total={data.requisitions_to_order}
                 href={link("/requisitions", { convertible: "yes" })} />

@@ -8,9 +8,9 @@ const BASE = "inline-flex min-h-10 items-center justify-center gap-2 rounded-md 
 
 const STYLES = {
   primary: "px-3.5 bg-brand text-white hover:bg-brand-dark",
-  secondary: "px-3.5 border border-line bg-surface text-ink hover:bg-canvas",
+  secondary: "px-3.5 border border-field bg-surface text-ink hover:bg-canvas",
   danger: "px-3.5 bg-danger text-white hover:bg-danger/90",
-  quiet: "-mx-2 px-2 text-muted hover:bg-canvas hover:text-ink",
+  quiet: "px-2 first:-ml-2 last:-mr-2 text-muted hover:bg-canvas hover:text-ink",
 };
 
 interface Look {

@@ -49,7 +49,7 @@ function CompanyDashboard() {
   return (
     <>
       {waiting !== undefined && (
-        <p className="mb-10">
+        <p className="mb-5">
           {waiting === 0 ? <span className="text-muted">Nothing is waiting for you.</span> : (
             <Link href="/approvals" className="font-medium underline decoration-field underline-offset-4 hover:decoration-ink">
               {plural(waiting, "approval")} waiting for you

@@ -9,7 +9,7 @@ export function PageHeader({ title, badge, description, actions }: {
   title: string; badge?: ReactNode; description?: ReactNode; actions?: ReactNode;
 }) {
   return (
-    <header className="mb-6 lg:mb-8 flex flex-wrap items-start justify-between gap-3">
+    <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h1 className="text-xl font-semibold tracking-tight break-words">{title}</h1>
@@ -26,9 +26,9 @@ export function Section({ title, description, actions, children }: {
   title?: string; description?: ReactNode; actions?: ReactNode; children: ReactNode;
 }) {
   return (
-    <section className="mb-10">
+    <section className="mb-5 rounded-md border border-line bg-surface">
       {title && (
-        <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-band px-4 py-2">
           <div>
             <h2 className="font-semibold">{title}</h2>
             {description && <div className="text-sm text-muted">{description}</div>}
@@ -36,7 +36,7 @@ export function Section({ title, description, actions, children }: {
           {actions}
         </div>
       )}
-      {children}
+      <div data-panel className="p-4">{children}</div>
     </section>
   );
 }
@@ -45,16 +45,16 @@ export function Section({ title, description, actions, children }: {
 export function FoldedSection({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <section className="border-t border-line last:border-b">
+    <section className="mb-2 rounded-md border border-line bg-surface">
       <h2>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
-          className="flex w-full items-center justify-between py-3.5 text-left font-medium">
+          className="flex w-full items-center justify-between bg-band px-4 py-2 text-left font-semibold">
           {title}
           <ChevronDown aria-hidden
             className={cx("size-4 text-muted transition-transform", open && "rotate-180")} />
         </button>
       </h2>
-      {open && <div className="pt-1 pb-8">{children}</div>}
+      {open && <div data-panel className="border-t border-line p-4">{children}</div>}
     </section>
   );
 }
