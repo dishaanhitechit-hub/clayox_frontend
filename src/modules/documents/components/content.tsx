@@ -1,4 +1,4 @@
-import { words } from "@/modules/documents/wording";
+import { words } from "@/lib/words";
 
 /** Shows saved content of any type of document, without knowing its fields. */
 export function Content({ value }: { value: unknown }) {

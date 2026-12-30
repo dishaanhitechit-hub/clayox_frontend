@@ -13,9 +13,13 @@ interface Props<T extends FieldValues, C, O extends FieldValues> {
   onSubmit: (values: O) => Promise<unknown>;
   submit: string;
   onCancel?: () => void;
+  cancelLabel?: string;
   /** Loads the latest version after someone else changed the record. */
   onReload?: () => Promise<unknown>;
   codes?: ErrorRules["codes"];
+  outdated?: ErrorRules["outdated"];
+  /** For what cannot be taken back. */
+  danger?: boolean;
   wideButton?: boolean;
   /** Something else has to happen first; the form says what. */
   blocked?: boolean;
@@ -23,7 +27,7 @@ interface Props<T extends FieldValues, C, O extends FieldValues> {
 }
 
 export function Form<T extends FieldValues, C, O extends FieldValues>({
-  form, onSubmit, submit, onCancel, onReload, codes, wideButton, blocked, children,
+  form, onSubmit, submit, onCancel, cancelLabel = "Cancel", onReload, codes, outdated, danger, wideButton, blocked, children,
 }: Props<T, C, O>) {
   const [problem, setProblem] = useState<FormProblem | null>(null);
   const [reloading, setReloading] = useState(false);
@@ -33,7 +37,7 @@ export function Form<T extends FieldValues, C, O extends FieldValues>({
     try {
       await onSubmit(values);
     } catch (error) {
-      setProblem(showApiError(error, form, { versioned: onReload !== undefined, codes }));
+      setProblem(showApiError(error, form, { versioned: onReload !== undefined, codes, outdated }));
     }
   });
 
@@ -57,7 +61,7 @@ export function Form<T extends FieldValues, C, O extends FieldValues>({
       }}>
       {problem && (
         <Alert tone={problem.outdated ? "warn" : "danger"}>
-          <p>{problem.message}</p>
+          <p className="whitespace-pre-line">{problem.message}</p>
           {problem.reference && <p>Reference: {problem.reference}</p>}
           {problem.outdated && (
             <Button className="mt-2" busy={reloading} onClick={reload}>Reload</Button>
@@ -66,8 +70,8 @@ export function Form<T extends FieldValues, C, O extends FieldValues>({
       )}
       {children}
       <div className="flex flex-wrap justify-end gap-2 pt-1">
-        {onCancel && <Button onClick={onCancel}>Cancel</Button>}
-        <Button type="submit" look="primary" busy={form.formState.isSubmitting}
+        {onCancel && <Button onClick={onCancel}>{cancelLabel}</Button>}
+        <Button type="submit" look={danger ? "danger" : "primary"} busy={form.formState.isSubmitting}
           disabled={problem?.outdated || blocked} className={wideButton ? "w-full" : undefined}>
           {submit}
         </Button>

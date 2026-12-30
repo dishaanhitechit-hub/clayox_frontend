@@ -34,3 +34,22 @@ export function formatSize(bytes: number): string {
   const [size, unit] = bytes < 1024 ** 2 ? [bytes / 1024, "KB"] : [bytes / 1024 ** 2, "MB"];
   return `${size.toLocaleString("en-IN", { maximumFractionDigits: 1 })} ${unit}`;
 }
+
+/** Exact, like formatAmount, but without a currency. */
+export function formatNumber(amount: string): string {
+  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 3 })
+    .format(amount as Intl.StringNumericLiteral);
+}
+
+/** Today where the reader is, as "2026-04-01". Such texts can be compared. */
+export function today(): string {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part) => String(part).padStart(2, "0")).join("-");
+}
+
+/** Money where the currency is not known or already clear: "2,00,000.50". */
+export function formatMoney(amount: string): string {
+  return new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    .format(amount as Intl.StringNumericLiteral);
+}

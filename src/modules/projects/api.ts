@@ -40,6 +40,19 @@ export const removeMember = (companyId: string, id: string, userId: string) =>
     headers: inCompany(companyId), params: { path: { project_id: id, user_id: userId } },
   }));
 
+/** People who can still be added. Works without the right to see all users. */
+export async function availableMemberOptions(
+  companyId: string, id: string, q: string,
+): Promise<Option[]> {
+  const { rows } = await page<Loaded<Schemas["ColleagueOutput"], "job_title" | "department_name">>(
+    api.GET("/api/projects/{project_id}/available-members", {
+      headers: inCompany(companyId),
+      params: { path: { project_id: id }, query: { q: q || undefined } },
+    }),
+  );
+  return rows.map((row) => ({ value: row.id, label: row.full_name, hint: row.email }));
+}
+
 export async function projectOptions(companyId: string, q: string): Promise<Option[]> {
   const { rows } = await listProjects(companyId, { q: q || undefined, is_active: true });
   return rows.map((row) => ({ value: row.id, label: row.name, hint: row.code }));

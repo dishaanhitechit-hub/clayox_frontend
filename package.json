@@ -9,9 +9,9 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "api:types": "openapi-typescript contracts/openapi.json -o src/types/api.d.ts --default-non-nullable=false",
+    "api:types": "node scripts/api-types.mjs",
     "api:update": "node scripts/update-contract.mjs && npm run api:types",
-    "api:check": "openapi-typescript contracts/openapi.json -o src/types/api.d.ts --default-non-nullable=false --check"
+    "api:check": "node scripts/api-types.mjs --check"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^6.0.1",

@@ -26,12 +26,13 @@ export interface ComboboxProps {
   describedBy?: string;
   inputRef?: React.Ref<HTMLInputElement>;
   onBlur?: () => void;
+  disabled?: boolean;
 }
 
 /** A picker for long lists, searched by the server. */
 export function Combobox({
   value, onChange, source, load, id, label, placeholder = "Search…", clearable = false, invalid,
-  describedBy, inputRef, onBlur,
+  describedBy, inputRef, onBlur, disabled,
 }: ComboboxProps) {
   const [text, setText] = useState("");
   const search = useDebounced(text.trim(), 250);
@@ -44,7 +45,7 @@ export function Combobox({
   const options = data ?? [];
 
   return (
-    <Headless<Option | null> immediate value={value} onChange={onChange}
+    <Headless<Option | null> immediate disabled={disabled} value={value} onChange={onChange}
       by={(a, b) => a?.value === b?.value} onClose={() => setText("")}>
       <div className="relative" onFocus={() => setUsed(true)} onBlur={onBlur}>
         <ComboboxInput id={id} ref={inputRef} aria-label={label} autoComplete="off"
@@ -53,12 +54,13 @@ export function Combobox({
           // The click that gives focus also places the cursor, which would undo that.
           onClick={(event) => { if (!text) event.currentTarget.select(); }}
           onChange={(event) => {
+            setUsed(true); // some tools enter text without focus
             setText(event.target.value.slice(0, 100));
             if (clearable && event.target.value === "") onChange(null);
           }}
           placeholder={placeholder} aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
-          className="min-h-10 w-full rounded-md border border-field bg-surface py-2 pr-10 pl-3 placeholder:text-muted aria-invalid:border-danger" />
+          className="min-h-10 w-full rounded-md border border-field bg-surface py-2 pr-10 pl-3 placeholder:text-muted aria-invalid:border-danger disabled:bg-canvas disabled:text-muted" />
         <ComboboxButton aria-label="Show the list"
           className="absolute inset-y-0 right-0 px-3 text-muted">
           <ChevronsUpDown className="size-4" aria-hidden />

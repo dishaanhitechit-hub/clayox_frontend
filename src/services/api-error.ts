@@ -33,48 +33,19 @@ export async function errorFromResponse(response: Response): Promise<ApiError> {
     );
   }
   const code = typeof error.code === "string" ? error.code : "HTTP_ERROR";
-  const message = response.status === 429
-    ? tooManyRequests(response.headers.get("Retry-After"))
-    : response.status === 413 ? "This file is too large."
+  const message = response.status === 413 ? "This file is too large."
     : typeof error.message === "string" ? error.message : "Something went wrong.";
   const id = typeof error.correlation_id === "string" ? error.correlation_id : null;
-  return new ApiError(response.status, code, message, flattenFields(error.fields), id);
+  return new ApiError(response.status, code, message, readFields(error.fields), id);
 }
 
-/** The API's own text for this is a rate-limit rule such as "5 per 15 minute". */
-function tooManyRequests(retryAfter: string | null): string {
-  const seconds = Number(retryAfter);
-  if (!retryAfter || !Number.isFinite(seconds) || seconds <= 0) {
-    return "Too many attempts. Wait a little and try again.";
-  }
-  if (seconds < 60) return "Too many attempts. Try again in less than a minute.";
-  const minutes = Math.ceil(seconds / 60);
-  return `Too many attempts. Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`;
-}
-
-const LOCATIONS = new Set(["json", "query", "form", "headers", "path"]);
-
-/**
- * Format checks answer {json: {email: [...]}}, business checks {email: [...]}.
- * Both become {email: [...]}; nested items become {"items.0.name": [...]}.
- */
-export function flattenFields(fields: unknown): FieldErrors {
-  const result: FieldErrors = {};
-  const add = (path: string, value: unknown) => {
-    if (typeof value === "string") (result[path] ??= []).push(value);
-    else if (Array.isArray(value)) value.forEach((item) => add(path, item));
-    else if (isRecord(value)) {
-      for (const [key, item] of Object.entries(value)) {
-        // "_schema" is about the record as a whole, not a field.
-        add(key === "_schema" ? path : path ? `${path}.${key}` : key, item);
-      }
-    }
-  };
-  if (!isRecord(fields)) return result;
-  for (const [key, value] of Object.entries(fields)) {
-    add(key === "_schema" || (LOCATIONS.has(key) && isRecord(value)) ? "" : key, value);
-  }
-  return result;
+/** The API answers {"email": [...], "items.0.quantity": [...], "_schema": [...]}. */
+export function readFields(fields: unknown): FieldErrors {
+  if (!isRecord(fields)) return {};
+  return Object.fromEntries(Object.entries(fields).map(([path, messages]) => [
+    path === "_schema" ? "" : path, // about the record as a whole, not a field
+    (Array.isArray(messages) ? messages : [messages]).map(String),
+  ]));
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

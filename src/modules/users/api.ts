@@ -2,7 +2,8 @@ import { api, inCompany, one, page } from "@/services/api";
 import type { ListQuery, Loaded, Option, Schemas } from "@/types/common";
 
 export type User = Loaded<Schemas["UserOutput"],
-  "phone" | "job_title" | "department_id" | "reports_to_user_id">;
+  "phone" | "job_title" | "department_id" | "department_name" | "reports_to_user_id"
+  | "reports_to_name">;
 export type PasswordLink = Loaded<Schemas["PasswordLink"]>;
 /** password_link is null when the account already has a password. */
 export interface UserCreated { user: User; password_link: PasswordLink | null }

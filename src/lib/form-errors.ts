@@ -1,6 +1,7 @@
 /** Turns an API error into messages next to the right form fields. */
-import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
+import { get, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
 
+import { words } from "@/lib/words";
 import { ApiError, messageOf } from "@/services/api-error";
 
 export interface FormProblem {
@@ -15,6 +16,29 @@ export interface ErrorRules {
   versioned?: boolean;
   /** Error codes that are about one field, e.g. {CODE_IN_USE: "code"}. */
   codes?: Record<string, string>;
+  /** Error codes that, like a changed row_version, need a reload first. */
+  outdated?: string[];
+}
+
+/** What one row of a list is called. */
+const ROWS: Record<string, string> = {
+  items: "line", rules: "amount band", levels: "level", approvers: "approver",
+};
+
+/** "items.0.unit_price" -> "Line 1, unit price" */
+export function describePath(path: string): string {
+  const parts: string[] = [];
+  const names = path.split(".");
+  names.forEach((name, index) => {
+    if (/^\d+$/.test(name)) {
+      parts.pop(); // the list's own name
+      parts.push(`${ROWS[names[index - 1] ?? ""] ?? "row"} ${Number(name) + 1}`);
+    } else {
+      parts.push(words(name.replace(/_id$/, "")).toLowerCase());
+    }
+  });
+  const text = parts.join(", ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /** Returns what could not be shown next to a field, for the top of the form. */
@@ -32,7 +56,11 @@ export function showApiError<T extends FieldValues, C, O>(
       reference: null,
     };
   }
-  const names = Object.keys(form.getValues());
+  if (rules.outdated?.includes(error.code)) {
+    return { message: error.message, outdated: true, reference: null };
+  }
+  const values = form.getValues();
+  const names = Object.keys(values);
   const field = rules.codes?.[error.code];
   if (field && names.includes(field)) {
     form.setError(field as Path<T>, { type: "server", message: error.message },
@@ -40,21 +68,29 @@ export function showApiError<T extends FieldValues, C, O>(
     return null;
   }
 
-  const unplaced: string[] = [];
+  const top: string[] = [];
   let shown = 0;
+  const mark = (path: string, message: string) => {
+    form.setError(path as Path<T>, { type: "server", message }, { shouldFocus: shown === 0 });
+    shown += 1;
+  };
   for (const [path, messages] of Object.entries(error.fields)) {
+    const message = messages.join(" ");
     const name = path.split(".")[0] ?? "";
-    if (names.includes(name)) {
-      form.setError(name as Path<T>, { type: "server", message: messages.join(" ") },
-        { shouldFocus: shown === 0 });
-      shown += 1;
+    const inRow = path !== name && typeof (get(values, name) as unknown[])?.[0] === "object";
+    if (inRow) {
+      // In a long list the marked line may be out of sight, so it is named at the top too.
+      if (get(values, path) !== undefined) mark(path, message);
+      top.push(`${describePath(path)}: ${message}`);
+    } else if (names.includes(name)) {
+      mark(name, message);
     } else {
-      unplaced.push(...messages);
+      top.push(path ? `${describePath(path)}: ${message}` : message);
     }
   }
-  if (shown > 0 && unplaced.length === 0) return null;
+  if (shown > 0 && top.length === 0) return null;
   return {
-    message: unplaced.length > 0 ? unplaced.join(" ") : error.message,
+    message: top.length > 0 ? top.join("\n") : error.message,
     outdated: false,
     reference: error.status >= 500 ? error.correlationId : null,
   };

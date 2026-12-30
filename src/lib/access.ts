@@ -7,7 +7,8 @@ import type { Loaded, Schemas } from "@/types/common";
 export type MyPermissions = Loaded<Schemas["MyPermissions"]>;
 
 /** What a page or menu item needs: a permission key, or one of these. */
-export type Need = "member" | "company-admin" | "super-admin" | `${string}.${string}`;
+export type Need = "member" | "company-admin" | "super-admin" | `${string}.${string}`
+  | `anywhere:${string}.${string}`;
 
 export interface Access {
   isSuperAdmin: boolean;
@@ -17,6 +18,10 @@ export interface Access {
   can: (permission: string) => boolean;
   /** Allowed in the whole company or in this project. */
   canInProject: (permission: string, projectId: string) => boolean;
+  /** Allowed in the whole company or in at least one project. */
+  canAnywhere: (permission: string) => boolean;
+  /** Some role lets this person approve something. */
+  approves: boolean;
   has: (need: Need) => boolean;
 }
 
@@ -28,13 +33,19 @@ export function buildAccess(isSuperAdmin: boolean, mine: MyPermissions | null): 
   );
   const isAdmin = mine !== null && (isSuperAdmin || mine.is_company_admin);
   const can = (permission: string) => company.has(permission);
+  const canAnywhere = (permission: string) =>
+    can(permission) || [...projects.values()].some((keys) => keys.has(permission));
   return {
     isSuperAdmin,
     isAdmin,
     can,
     canInProject: (permission, projectId) =>
       can(permission) || (projects.get(projectId)?.has(permission) ?? false),
+    canAnywhere,
+    approves: [company, ...projects.values()]
+      .some((keys) => [...keys].some((key) => key.endsWith(".approve"))),
     has: (need) => {
+      if (need.startsWith("anywhere:")) return canAnywhere(need.slice("anywhere:".length));
       if (need === "super-admin") return isSuperAdmin;
       if (need === "member") return mine !== null;
       if (need === "company-admin") return isAdmin;

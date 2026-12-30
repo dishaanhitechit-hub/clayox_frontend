@@ -1,34 +1,27 @@
 import { describe, expect, it } from "vitest";
 
-import { errorFromResponse, flattenFields, messageOf } from "@/services/api-error";
+import { errorFromResponse, readFields, messageOf } from "@/services/api-error";
 
 import { apiError } from "./fake-api";
 
 describe("field errors", () => {
-  it("reads both shapes the API uses", () => {
-    const expected = { email: ["Not a valid email address."] };
-    expect(flattenFields({ json: { email: ["Not a valid email address."] } })).toEqual(expected);
-    expect(flattenFields({ email: ["Not a valid email address."] })).toEqual(expected);
+  it("keep their path, also inside a list", () => {
+    expect(readFields({ email: ["Wrong."], "items.0.quantity": ["Too much.", "Too long."] }))
+      .toEqual({ email: ["Wrong."], "items.0.quantity": ["Too much.", "Too long."] });
   });
 
-  it("keeps the path of nested items, and record-level errors", () => {
-    expect(flattenFields({
-      json: { assignments: { 0: { role_id: ["Not a valid UUID."] } }, _schema: ["Invalid input."] },
-    })).toEqual({ "assignments.0.role_id": ["Not a valid UUID."], "": ["Invalid input."] });
-  });
-
-  it("does not mistake a real field for a location", () => {
-    expect(flattenFields({ path: ["Wrong."] })).toEqual({ path: ["Wrong."] });
-    expect(flattenFields(null)).toEqual({});
+  it("about the whole request have no path", () => {
+    expect(readFields({ _schema: ["Invalid input."] })).toEqual({ "": ["Invalid input."] });
+    expect(readFields(null)).toEqual({});
   });
 });
 
 describe("messages", () => {
-  it("explains rate limits instead of showing the rule", async () => {
+  it("says plainly that a file is too large", async () => {
     const error = await errorFromResponse(
-      apiError(429, "TOO_MANY_REQUESTS", "5 per 15 minute", null, { "Retry-After": "840" }),
+      apiError(413, "FILE_TOO_LARGE", "The data value transmitted exceeds the capacity limit."),
     );
-    expect(error.message).toBe("Too many attempts. Try again in 14 minutes.");
+    expect(error.message).toBe("This file is too large.");
   });
 
   it("copes with an answer that is not from the API", async () => {

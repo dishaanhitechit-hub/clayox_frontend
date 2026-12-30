@@ -46,6 +46,18 @@ This copies `../clayox_backend/docs/openapi.json` to `contracts/` and makes the 
 | `src/contexts` | Who is signed in, and which company is selected |
 | `src/lib` | Access rules for menus, form error mapping, field checks |
 
+## Documents, approvals and buying
+
+- `modules/documents` has the frame around every document (`DocumentPage`): approval, files,
+  revisions, history. A type with its own page, such as `modules/requisitions`, adds its details,
+  items and actions, and is named in `documentHref`.
+- Buttons come only from `available_actions`. Actions send the `row_version`, and approvals the
+  revision, that was on screen when the dialog opened.
+- Money and quantities are text everywhere. `scripts/api-types.mjs` makes them `string`, because
+  the contract calls them `number`. `lib/decimal.ts` is only for estimates while typing.
+- Creating a requisition or an order sends one `Idempotency-Key` per form, also on a retry.
+- Full bank details are loaded only on request (every look is audited) and never enter the cache.
+
 ## Rules
 
 - **No business rules here.** Hiding a button is only for convenience; the API decides. Zod

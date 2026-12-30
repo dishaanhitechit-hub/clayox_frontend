@@ -26,3 +26,25 @@ export const MIN_PASSWORD = 10;
 export const newPassword = z.string()
   .min(MIN_PASSWORD, `Use at least ${MIN_PASSWORD} characters.`)
   .max(128, "Use at most 128 characters.");
+
+/** Amounts stay text, so no digit is lost. Commas are allowed: "1,00,000". */
+const number = (decimals: number) => z.string()
+  .transform((value) => value.replaceAll(",", "").trim())
+  .refine((value) => value === "" || /^\d{1,15}(\.\d+)?$/.test(value), "Enter a number, such as 1250.50.")
+  .refine((value) => (value.split(".")[1]?.length ?? 0) <= decimals,
+    `Use at most ${decimals} decimals.`);
+
+const required = (decimals: number) =>
+  number(decimals).refine((value) => value !== "", REQUIRED);
+const optional = (decimals: number) =>
+  number(decimals).transform((value) => value || null);
+
+export const money = required(2);
+export const optionalMoney = optional(2);
+export const quantity = required(3);
+export const percent = required(2);
+export const optionalPercent = optional(2);
+
+/** From a date input: "" or "2026-04-01". */
+export const optionalDate = z.string().transform((value) => value || null);
+export const requiredDate = z.string().min(1, REQUIRED);

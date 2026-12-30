@@ -11,9 +11,8 @@ import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { useCompany } from "@/contexts/company-context";
 import { departmentOptions } from "@/modules/departments/api";
-import { useDepartment } from "@/modules/departments/hooks";
-import { userOption, userOptions, type User, type UserCreated } from "@/modules/users/api";
-import { useCreateUser, useReloadUser, useUpdateUser, useUser } from "@/modules/users/hooks";
+import { userOptions, type User, type UserCreated } from "@/modules/users/api";
+import { useCreateUser, useReloadUser, useUpdateUser } from "@/modules/users/hooks";
 import { newUserSchema, userSchema } from "@/modules/users/schemas";
 
 type Values = z.input<typeof userSchema>;
@@ -21,8 +20,6 @@ type Values = z.input<typeof userSchema>;
 /** Phone, job title, department and manager: the same when adding and editing. */
 function PlaceFields({ control, user }: { control: Control<Values, unknown, unknown>; user?: User }) {
   const { company, access } = useCompany();
-  const department = useDepartment(user?.department_id ?? null).data;
-  const manager = useUser(user?.reports_to_user_id ?? null).data;
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -31,11 +28,13 @@ function PlaceFields({ control, user }: { control: Control<Values, unknown, unkn
       </div>
       <ComboboxField control={control} name="department_id" label="Department" optional
         source={[company.id, "departments"]} load={(q) => departmentOptions(company.id, q)}
-        selected={department && { value: department.id, label: department.name }} />
+        selected={user?.department_id
+          ? { value: user.department_id, label: user.department_name ?? "" } : null} />
       {access.can("users.view") && (
         <ComboboxField control={control} name="reports_to_user_id" label="Reports to" optional
           source={[company.id, "users"]} load={(q) => userOptions(company.id, q)}
-          selected={manager && userOption(manager)} />
+          selected={user?.reports_to_user_id
+            ? { value: user.reports_to_user_id, label: user.reports_to_name ?? "" } : null} />
       )}
     </>
   );

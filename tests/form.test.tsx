@@ -111,3 +111,43 @@ describe("a record that someone else changed", () => {
     expect(submit).toHaveBeenCalledWith({ name: "Old name!", code: "A1", row_version: 1 });
   });
 });
+
+describe("errors in a list of lines", () => {
+  function Lines({ save: send, onReload }: {
+    save: () => Promise<unknown>; onReload?: () => Promise<void>;
+  }) {
+    const form = useForm({ defaultValues: { items: [{ quantity: "60" }, { quantity: "40" }] } });
+    return (
+      <Form form={form} submit="Save" onSubmit={send} onReload={onReload} outdated={["REVISION_CHANGED"]}>
+        <TextField control={form.control} name="items.0.quantity" label="First" />
+        <TextField control={form.control} name="items.1.quantity" label="Second" />
+      </Form>
+    );
+  }
+
+  it("mark the right line, and name it at the top", async () => {
+    render(<Lines save={() => Promise.reject(error(409, "QUANTITY_EXCEEDS_BALANCE",
+      { "items.1.quantity": ["Only 30 BAG can be ordered."] }))} />);
+    await save();
+    expect(screen.getByLabelText("Second")).toHaveAccessibleDescription("Only 30 BAG can be ordered.");
+    expect(screen.getByLabelText("First")).toBeValid();
+    expect(screen.getByRole("alert")).toHaveTextContent("Line 2, quantity: Only 30 BAG can be ordered.");
+    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+  });
+
+  it("are still shown when the line has no such field on screen", async () => {
+    render(<Lines save={() => Promise.reject(error(422, "VALIDATION_ERROR",
+      { "items.0.requisition_item_id": ["Not found."] }))} />);
+    await save();
+    expect(screen.getByRole("alert")).toHaveTextContent("Line 1, requisition item: Not found.");
+  });
+
+  it("ask to reload first when the document was changed", async () => {
+    const reload = vi.fn().mockResolvedValue(undefined);
+    render(<Lines onReload={reload} save={() => Promise.reject(error(409, "REVISION_CHANGED"))} />);
+    await save();
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Reload" }));
+    expect(reload).toHaveBeenCalledOnce();
+  });
+});

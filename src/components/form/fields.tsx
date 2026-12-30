@@ -87,12 +87,13 @@ export function PasswordField<T extends FieldValues>({ autoComplete, ...common }
   );
 }
 
-export function TextAreaField<T extends FieldValues>({ rows = 3, ...common }:
-  Common<T> & { rows?: number }) {
+export function TextAreaField<T extends FieldValues>({ rows = 3, autoFocus, ...common }:
+  Common<T> & { rows?: number; autoFocus?: boolean }) {
   const { id, field, error, aria } = useField(common);
   return (
     <Frame id={id} error={error} {...common}>
-      <textarea {...field} {...aria} rows={rows} className={INPUT} />
+      <textarea {...field} {...aria} rows={rows} className={INPUT}
+        data-autofocus={autoFocus || undefined} />
     </Frame>
   );
 }
@@ -127,12 +128,15 @@ export function CheckboxField<T extends FieldValues>(common: Common<T>) {
 
 /** The form holds the ID; `selected` names the one that was already chosen. */
 export function ComboboxField<T extends FieldValues>({
-  selected = null, source, load, placeholder, ...common
+  selected = null, source, load, placeholder, disabled, onPick, ...common
 }: Common<T> & {
   selected?: Option | null;
   source: readonly unknown[];
   load: (search: string) => Promise<Option[]>;
   placeholder?: string;
+  disabled?: boolean;
+  /** Also gives the whole option, for example to fill in other fields. */
+  onPick?: (option: Option | null) => void;
 }) {
   const { id, field, error, describedBy } = useField(common);
   const [picked, setPicked] = useState<Option | null>(null);
@@ -142,10 +146,11 @@ export function ComboboxField<T extends FieldValues>({
     <Frame id={id} error={error} {...common}>
       <Combobox id={id} value={value} source={source} load={load} placeholder={placeholder}
         clearable={common.optional} invalid={Boolean(error)} describedBy={describedBy}
-        inputRef={field.ref} onBlur={field.onBlur}
+        inputRef={field.ref} onBlur={field.onBlur} disabled={disabled}
         onChange={(option) => {
           setPicked(option);
           field.onChange(option?.value ?? null);
+          onPick?.(option);
         }} />
     </Frame>
   );

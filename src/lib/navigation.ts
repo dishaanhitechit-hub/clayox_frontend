@@ -3,7 +3,9 @@ import type { Access, Need } from "@/lib/access";
 export interface NavItem {
   href: string;
   label: string;
-  icon: "dashboard" | "projects" | "documents" | "departments" | "users" | "roles" | "settings" | "companies";
+  icon: "dashboard" | "approvals" | "projects" | "documents" | "procurement" | "requisitions"
+    | "orders" | "products" | "cost-centres" | "suppliers" | "departments" | "users" | "roles"
+    | "approval-setup" | "settings" | "companies";
   /** Any one of these is enough. */
   needs: Need[];
 }
@@ -18,9 +20,37 @@ const GROUPS: NavGroup[] = [
     label: null,
     items: [
       { href: "/", label: "Dashboard", icon: "dashboard", needs: [] },
+      // Approvals come from all companies of the person, so no company is needed.
+      { href: "/approvals", label: "Approvals", icon: "approvals", needs: [] },
       { href: "/projects", label: "Projects", icon: "projects", needs: ["member"] },
       // The API lists only documents this person may view, in any project.
       { href: "/documents", label: "Documents", icon: "documents", needs: ["member"] },
+    ],
+  },
+  {
+    label: "Procurement",
+    items: [
+      {
+        href: "/procurement", label: "Overview", icon: "procurement",
+        needs: ["anywhere:requisitions.view", "anywhere:purchase_orders.view"],
+      },
+      {
+        href: "/requisitions", label: "Requisitions", icon: "requisitions",
+        needs: ["anywhere:requisitions.view"],
+      },
+      {
+        href: "/purchase-orders", label: "Purchase orders", icon: "orders",
+        needs: ["anywhere:purchase_orders.view"],
+      },
+    ],
+  },
+  {
+    label: "Master data",
+    items: [
+      // Every member may see products and the CC codes they can use.
+      { href: "/products", label: "Products", icon: "products", needs: ["member"] },
+      { href: "/cost-centres", label: "CC codes", icon: "cost-centres", needs: ["member"] },
+      { href: "/suppliers", label: "Suppliers", icon: "suppliers", needs: ["suppliers.view"] },
     ],
   },
   {
@@ -32,6 +62,10 @@ const GROUPS: NavGroup[] = [
         needs: ["departments.create", "departments.edit"],
       },
       { href: "/roles", label: "Roles", icon: "roles", needs: ["company-admin"] },
+      {
+        href: "/approval-setup", label: "Approval setup", icon: "approval-setup",
+        needs: ["approvals.view"],
+      },
       { href: "/settings", label: "Settings", icon: "settings", needs: ["company-admin"] },
     ],
   },

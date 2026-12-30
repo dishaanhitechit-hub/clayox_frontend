@@ -1,6 +1,6 @@
 "use client";
 
-import { useCompanyMutation, useCompanyQuery } from "@/hooks/use-company-data";
+import { DOCUMENT_AREAS, useCompanyMutation, useCompanyQuery } from "@/hooks/use-company-data";
 
 import * as api from "./api";
 
@@ -31,13 +31,16 @@ export const useAttachments = (documentId: string) => useCompanyQuery(
 );
 
 export const useAddAttachment = (documentId: string) => useCompanyMutation(
-  (id, file: File) => api.addAttachment(id, documentId, file), ["documents"],
+  (id, file: File) => api.addAttachment(id, documentId, file), DOCUMENT_AREAS,
 );
 
 export const useRemoveAttachment = (documentId: string) => useCompanyMutation(
-  (id, attachmentId: string) => api.removeAttachment(id, documentId, attachmentId), ["documents"],
+  (id, attachmentId: string) => api.removeAttachment(id, documentId, attachmentId), DOCUMENT_AREAS,
 );
 
 export const useDownloadAttachment = (documentId: string) => useCompanyMutation(
   (id, attachmentId: string) => api.downloadAttachment(id, documentId, attachmentId), [],
 );
+
+export const useDocumentTypes = () =>
+  useCompanyQuery("documents", ["types"], api.listDocumentTypes);

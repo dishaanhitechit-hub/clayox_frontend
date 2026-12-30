@@ -3,14 +3,12 @@ import type { ListQuery, Loaded, Schemas } from "@/types/common";
 
 export interface Person { id: string; full_name: string }
 
-/** The contract calls the amount a number, but it is sent as text to stay exact. */
-type Exact<T> = Omit<T, "amount" | "project" | "created_by"> & {
-  amount: string;
+type Whole<T> = Omit<T, "project" | "created_by"> & {
   project: Loaded<Schemas["DocumentProject"]>;
   created_by: Person;
 };
-export type DocumentRow = Exact<Loaded<Schemas["DocumentOutput"], "title" | "department_id">>;
-export type DocumentRecord = Exact<Loaded<Schemas["DocumentDetail"], "title" | "department_id">>;
+export type DocumentRow = Whole<Loaded<Schemas["DocumentOutput"], "title" | "department_id">>;
+export type DocumentRecord = Whole<Loaded<Schemas["DocumentDetail"], "title" | "department_id">>;
 
 /** No actor: the system did it. */
 export type TimelineEntry = Omit<Loaded<Schemas["TimelineEntry"], "remarks">, "actor"> & {
@@ -26,6 +24,7 @@ export type Attachment = Omit<Loaded<Schemas["AttachmentOutput"]>, "uploaded_by"
 };
 
 export interface DocumentFilter extends Omit<ListQuery, "is_active"> {
+  doc_type?: string;
   status?: string;
   project_id?: string;
   mine?: boolean;
@@ -41,6 +40,11 @@ const inAttachment = (companyId: string, id: string, attachmentId: string) => ({
   headers: inCompany(companyId),
   params: { path: { document_id: id, attachment_id: attachmentId } },
 });
+
+export type DocumentType = Loaded<Schemas["DocumentTypeOutput"]>;
+
+export const listDocumentTypes = (companyId: string) =>
+  one<DocumentType[]>(api.GET("/api/documents/types", { headers: inCompany(companyId) }));
 
 export const listDocuments = (companyId: string, query: DocumentFilter) =>
   page<DocumentRow>(api.GET("/api/documents", {

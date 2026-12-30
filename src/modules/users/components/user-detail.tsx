@@ -10,7 +10,6 @@ import { ErrorState, Loading } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
 import { useMe } from "@/contexts/auth-context";
 import { useCompany } from "@/contexts/company-context";
-import { DepartmentName } from "@/modules/departments/components/department-name";
 import type { PasswordLink, User } from "@/modules/users/api";
 import {
   useCreatePasswordLink, useSetUserActive, useSetUserLocked, useUser,
@@ -37,7 +36,6 @@ function Loaded({ user }: { user: User }) {
   const toast = useToast();
   const [asking, setAsking] = useState<Asking>(null);
   const [link, setLink] = useState<PasswordLink | null>(null);
-  const manager = useUser(user.reports_to_user_id).data;
   const setActive = useSetUserActive(user.id);
   const setLocked = useSetUserLocked(user.id);
   const createLink = useCreatePasswordLink(user.id);
@@ -75,8 +73,8 @@ function Loaded({ user }: { user: User }) {
         <Details items={[
           ["Phone", user.phone],
           ["Job title", user.job_title],
-          ["Department", <DepartmentName key="department" id={user.department_id} />],
-          ["Reports to", manager?.full_name ?? (user.reports_to_user_id && "…")],
+          ["Department", user.department_name],
+          ["Reports to", user.reports_to_name],
           ["Added", formatDateTime(user.created_at)],
         ]} />
       </Section>

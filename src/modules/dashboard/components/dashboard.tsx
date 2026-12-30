@@ -9,6 +9,7 @@ import { Table } from "@/components/data-table";
 import { useMe } from "@/contexts/auth-context";
 import { useCompany, useCompanyState } from "@/contexts/company-context";
 import { useCompanyQuery } from "@/hooks/use-company-data";
+import { useInboxCount } from "@/modules/approvals/hooks";
 import { listDepartments } from "@/modules/departments/api";
 import { useProjects } from "@/modules/projects/hooks";
 import { listRoles } from "@/modules/roles/api";
@@ -49,9 +50,11 @@ const PROJECTS = { page_size: 5, is_active: true };
 function CompanyDashboard() {
   const { access } = useCompany();
   const projects = useProjects(PROJECTS);
+  const waiting = useInboxCount();
   return (
     <>
-      <div className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-5">
+        <Figure label="Waiting for you" href="/approvals" total={waiting} failed={false} />
         <Figure label="Active projects" href="/projects" total={projects.data?.total} failed={projects.isError} />
         {access.can("users.view") && (
           <Count area="users" label="Active users" href="/users" load={(id) => listUsers(id, ONE)} />

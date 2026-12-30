@@ -11,7 +11,6 @@ import { PageHeader } from "@/components/ui/section";
 import { EmptyState } from "@/components/ui/states";
 import { useCompany } from "@/contexts/company-context";
 import { useListParams } from "@/hooks/use-list-params";
-import { DepartmentName } from "@/modules/departments/components/department-name";
 import type { User, UserCreated } from "@/modules/users/api";
 import { useUsers } from "@/modules/users/hooks";
 
@@ -38,7 +37,7 @@ export function UserList() {
         columns={[
           { header: "Name", cell: (user) => <NameCell user={user} /> },
           { header: "Job title", wide: true, cell: (user) => user.job_title ?? "—" },
-          { header: "Department", wide: true, cell: (user) => <DepartmentName id={user.department_id} /> },
+          { header: "Department", wide: true, cell: (user) => user.department_name ?? "—" },
           { header: "Status", align: "right", cell: (user) => <UserStatus user={user} /> },
         ]} />
       {adding && (

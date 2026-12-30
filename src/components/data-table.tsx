@@ -53,7 +53,7 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
   );
 }
 
-interface ListParams {
+export interface ListParams {
   page: number;
   q: string;
   status: StatusFilter;
@@ -65,7 +65,8 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
   ...table }: {
   query: UseQueryResult<Page<T>>;
   params: ListParams;
-  searchLabel: string;
+  /** Left out when the API cannot search this list. */
+  searchLabel?: string;
   withStatus?: boolean;
   /** The list's own filters, and whether any of them is in use. */
   filters?: ReactNode;
@@ -86,8 +87,11 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
 
   return (
     <section className="rounded-lg border border-line bg-surface">
+      {(searchLabel || withStatus || filters) && (
       <div className="flex flex-wrap gap-3 border-b border-line p-3 sm:px-5">
-        <SearchBox label={searchLabel} value={params.q} onChange={(q) => change({ q })} />
+        {searchLabel && (
+          <SearchBox label={searchLabel} value={params.q} onChange={(q) => change({ q })} />
+        )}
         {withStatus && (
           <select aria-label="Status" value={params.status}
             onChange={(event) => change({ status: event.target.value as StatusFilter })}
@@ -99,6 +103,7 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
         )}
         {filters}
       </div>
+      )}
       {!data && query.isPending && <Loading />}
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && data.rows.length === 0 && (

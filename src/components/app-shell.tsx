@@ -4,8 +4,9 @@ import {
   Dialog, DialogBackdrop, DialogPanel, Menu, MenuButton, MenuItem, MenuItems,
 } from "@headlessui/react";
 import {
-  Building2, ChevronDown, FileText, FolderKanban, LayoutDashboard, LogOut, Menu as MenuIcon, Network,
-  Settings, ShieldCheck, UserRound, Users, X, type LucideIcon,
+  Boxes, Building2, ChartColumn, ChevronDown, ClipboardList, FileText, FolderKanban, Inbox,
+  LayoutDashboard, LogOut, Menu as MenuIcon, Network, Settings, ShieldCheck, ShoppingCart, Tags,
+  Truck, UserRound, Users, Workflow, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,10 +20,13 @@ import { useMe } from "@/contexts/auth-context";
 import { useCompanyState } from "@/contexts/company-context";
 import { cx } from "@/lib/cx";
 import { isCurrent, visibleNavigation, type NavItem } from "@/lib/navigation";
+import { useInboxCount } from "@/modules/approvals/hooks";
 import { session } from "@/services/session";
 
 const ICONS: Record<NavItem["icon"], LucideIcon> = {
   dashboard: LayoutDashboard, projects: FolderKanban, documents: FileText, departments: Network, users: Users,
+  approvals: Inbox, procurement: ChartColumn, requisitions: ClipboardList, orders: ShoppingCart,
+  products: Boxes, "cost-centres": Tags, suppliers: Truck, "approval-setup": Workflow,
   roles: ShieldCheck, settings: Settings, companies: Building2,
 };
 
@@ -81,6 +85,7 @@ function Navigation({ onFollow }: { onFollow?: () => void }) {
                       current ? "bg-brand-soft text-brand-dark" : "hover:bg-canvas")}>
                     <Icon className={cx("size-4.5", current ? "text-brand" : "text-muted")} aria-hidden />
                     {item.label}
+                    {item.icon === "approvals" && <InboxCount />}
                   </Link>
                 </li>
               );
@@ -89,6 +94,17 @@ function Navigation({ onFollow }: { onFollow?: () => void }) {
         </div>
       ))}
     </nav>
+  );
+}
+
+/** How much is waiting for this person, in all companies. */
+function InboxCount() {
+  const total = useInboxCount();
+  if (!total) return null;
+  return (
+    <span className="ml-auto rounded-full bg-brand px-2 text-xs leading-5 font-semibold text-white tabular-nums">
+      {total}<span className="sr-only"> waiting</span>
+    </span>
   );
 }
 
