@@ -13,7 +13,7 @@ type CompanyOption = Option & { company?: CompanyChoice };
 const toOption = (company: CompanyChoice): CompanyOption =>
   ({ value: company.id, label: company.name, hint: company.code, company });
 
-export function CompanySwitcher() {
+export function CompanySwitcher({ onChosen }: { onChosen?: () => void }) {
   const me = useMe();
   const router = useRouter();
   const { company, choose } = useCompanyState();
@@ -34,7 +34,7 @@ export function CompanySwitcher() {
   }
 
   if (!me.is_super_admin && me.companies.length < 2) {
-    return <p className="truncate font-semibold">{company?.name ?? "No company"}</p>;
+    return <p className="truncate px-3 text-muted">{company?.name ?? "No company"}</p>;
   }
   return (
     <Combobox label="Company" placeholder="Choose a company…"
@@ -43,6 +43,7 @@ export function CompanySwitcher() {
       onChange={(option: CompanyOption | null) => {
         if (!option?.company || option.value === company?.id) return;
         choose(option.company);
+        onChosen?.();
         router.push("/"); // the record on screen belongs to the old company
       }} />
   );

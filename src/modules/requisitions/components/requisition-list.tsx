@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -22,7 +21,7 @@ import { formatAmount, formatDay } from "@/utils/format";
 const FILTERS = ["state", "project", "priority", "mine", "convertible"] as const;
 
 export function RequisitionList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams(FILTERS);
   const { page, page_size, q } = params.query;
   const state = oneOf(REQUISITION_STATUSES, params.extra.state);
@@ -36,10 +35,9 @@ export function RequisitionList() {
   }), [page, page_size, q, state, project, priority, mine, convertible]);
   return (
     <>
-      <PageHeader title="Requisitions" description={`What ${company.name} needs to buy.`}
+      <PageHeader title="Requisitions"
         actions={access.canAnywhere("requisitions.create") && (
-          <ButtonLink href="/requisitions/new" look="primary"
-            icon={<Plus className="size-4" aria-hidden />}>Add requisition</ButtonLink>
+          <ButtonLink href="/requisitions/new" look="primary">Add requisition</ButtonLink>
         )} />
       <DataTable query={useRequisitions(filter)} params={params} withStatus={false}
         filtered={Boolean(state || project || priority || mine || convertible)}
@@ -66,7 +64,7 @@ export function RequisitionList() {
             header: "Requisition", cell: ({ document, priority: urgency }) => (
               <>
                 <span className="flex flex-wrap items-center gap-2">
-                  <Link href={`/requisitions/${document.id}`} className="font-semibold break-words text-brand hover:underline">
+                  <Link href={`/requisitions/${document.id}`} className="font-medium break-words hover:underline">
                     {document.doc_number}
                   </Link>
                   {(urgency === "HIGH" || urgency === "URGENT") && (

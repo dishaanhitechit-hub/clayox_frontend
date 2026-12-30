@@ -37,7 +37,7 @@ export function PasswordLinkDialog({ name, link, onClose }: {
   return (
     <Dialog title="Send this password link" onClose={onClose}
       description={<>Send it to {name} yourself. They use it to choose their password.</>}>
-      <label className="mb-1 block text-sm font-semibold" htmlFor="password-link">
+      <label className="mb-1 block text-sm font-medium" htmlFor="password-link">
         One-time link
       </label>
       <textarea id="password-link" data-autofocus readOnly rows={3} value={link.url}

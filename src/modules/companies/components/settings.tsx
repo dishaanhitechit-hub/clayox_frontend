@@ -56,9 +56,9 @@ export function Settings() {
   });
   return (
     <>
-      <PageHeader title="Settings" description={company.name} />
+      <PageHeader title="Settings" />
       <Section>
-        <div className="max-w-lg p-4 sm:p-5">
+        <div className="max-w-lg">
           <EditingVersion record={query.data} reload={reload}>
             {(version, onReload) => (
               <SettingsForm settings={version} onReload={onReload} onSaved={onReload} />

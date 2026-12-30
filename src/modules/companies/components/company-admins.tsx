@@ -43,7 +43,7 @@ export function CompanyAdmins({ company }: { company: Company }) {
           {
             header: "Name", cell: (user) => (
               <>
-                <span className="font-semibold">{user.full_name}</span>
+                <span className="font-medium">{user.full_name}</span>
                 <span className="block text-sm break-all text-muted">{user.email}</span>
               </>
             ),

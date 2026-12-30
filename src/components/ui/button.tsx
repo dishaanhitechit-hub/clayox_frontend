@@ -3,14 +3,14 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cx } from "@/lib/cx";
 
-const BASE = "inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-3.5 py-2 "
-  + "text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55";
+const BASE = "inline-flex min-h-10 items-center justify-center gap-2 rounded-md py-1.5 lg:min-h-9 "
+  + "text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55";
 
 const STYLES = {
-  primary: "bg-brand text-white hover:bg-brand-dark",
-  secondary: "border border-line bg-surface text-ink hover:bg-canvas",
-  danger: "bg-danger text-white hover:bg-danger/90",
-  quiet: "text-brand hover:bg-brand-soft",
+  primary: "px-3.5 bg-brand text-white hover:bg-brand-dark",
+  secondary: "px-3.5 border border-line bg-surface text-ink hover:bg-canvas",
+  danger: "px-3.5 bg-danger text-white hover:bg-danger/90",
+  quiet: "-mx-2 px-2 text-muted hover:bg-canvas hover:text-ink",
 };
 
 interface Look {

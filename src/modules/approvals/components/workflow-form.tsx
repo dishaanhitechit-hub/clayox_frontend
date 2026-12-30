@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useFieldArray, useForm, useWatch, type Control, type UseFormReturn } from "react-hook-form";
 
@@ -88,7 +88,7 @@ function WorkflowForm({ workflow, onReload }: {
         </Alert>
       )}
       <Section>
-        <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5">
+        <div className="grid gap-4 sm:grid-cols-2">
           {!workflow && (
             <SelectField control={control} name="doc_type" label="Type of document" options={[
               { value: "", label: "Choose…" },
@@ -115,7 +115,7 @@ function WorkflowForm({ workflow, onReload }: {
         <RuleFields key={field.id} form={form} index={index}
           onRemove={rules.fields.length > 1 ? () => rules.remove(index) : undefined} />
       ))}
-      <Button icon={<Plus className="size-4" aria-hidden />}
+      <Button
         // The next band starts where the last one ends.
         onClick={() => rules.append(newRule(form.getValues("rules").at(-1)?.max_amount || ""))}>
         Add amount band
@@ -156,7 +156,7 @@ function RuleFields({ form, index, onRemove }: {
     <Section title={`Amount band ${index + 1}`} actions={onRemove && (
       <Button look="quiet" onClick={onRemove}>Remove band {index + 1}</Button>
     )}>
-      <div className="space-y-4 p-4 sm:p-5">
+      <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField control={control} name={`rules.${index}.min_amount`} label="Above" inputMode="decimal" />
           <TextField control={control} name={`rules.${index}.max_amount`} label="Up to" optional
@@ -166,7 +166,7 @@ function RuleFields({ form, index, onRemove }: {
           <LevelFields key={field.id} form={form} rule={index} level={level}
             onRemove={levels.fields.length > 1 ? () => levels.remove(level) : undefined} />
         ))}
-        <Button icon={<Plus className="size-4" aria-hidden />} onClick={() => levels.append(newLevel())}>
+        <Button onClick={() => levels.append(newLevel())}>
           Add level
         </Button>
       </div>
@@ -183,7 +183,7 @@ function LevelFields({ form, rule, level, onRemove }: {
   const completion = useWatch({ control, name: `${path}.completion` });
   return (
     <fieldset className="rounded-md border border-line p-4">
-      <legend className="px-1 font-semibold">Level {level + 1}</legend>
+      <legend className="px-1 font-medium">Level {level + 1}</legend>
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField control={control} name={`${path}.name`} label="Name" optional placeholder="Project Manager" />
         <TextField control={control} name={`${path}.sla_hours`} label="Due after hours" optional inputMode="numeric" />
@@ -203,7 +203,7 @@ function LevelFields({ form, rule, level, onRemove }: {
         ))}
       </ul>
       <div className="mt-3 mb-4 flex flex-wrap gap-2">
-        <Button icon={<Plus className="size-4" aria-hidden />} onClick={() => approvers.append(newApprover())}>
+        <Button onClick={() => approvers.append(newApprover())}>
           Add approver
         </Button>
         {onRemove && <Button look="quiet" onClick={onRemove}>Remove level {level + 1}</Button>}

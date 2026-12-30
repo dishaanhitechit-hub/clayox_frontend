@@ -1,16 +1,21 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { ChevronDown } from "lucide-react";
+import { useState, type ReactNode } from "react";
+
+import { cx } from "@/lib/cx";
 
 export function PageHeader({ title, badge, description, actions }: {
   title: string; badge?: ReactNode; description?: ReactNode; actions?: ReactNode;
 }) {
   return (
-    <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <header className="mb-6 lg:mb-8 flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="text-2xl font-bold tracking-tight break-words">{title}</h1>
+          <h1 className="text-xl font-semibold tracking-tight break-words">{title}</h1>
           {badge}
         </div>
-        {description && <div className="mt-1 text-muted">{description}</div>}
+        {description && <div className="mt-0.5 text-muted">{description}</div>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>
@@ -21,11 +26,11 @@ export function Section({ title, description, actions, children }: {
   title?: string; description?: ReactNode; actions?: ReactNode; children: ReactNode;
 }) {
   return (
-    <section className="mb-5 rounded-lg border border-line bg-surface">
+    <section className="mb-10">
       {title && (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-bold">{title}</h2>
+            <h2 className="font-semibold">{title}</h2>
             {description && <div className="text-sm text-muted">{description}</div>}
           </div>
           {actions}
@@ -36,14 +41,34 @@ export function Section({ title, description, actions, children }: {
   );
 }
 
-/** Label and value pairs of one record. */
-export function Details({ items }: { items: [label: string, value: ReactNode][] }) {
+/** For what few people need: closed at first, and only drawn once it is opened. */
+export function FoldedSection({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
   return (
-    <dl className="grid gap-x-8 gap-y-4 px-4 py-4 sm:grid-cols-2 sm:px-5 lg:grid-cols-3">
-      {items.map(([label, value]) => (
+    <section className="border-t border-line last:border-b">
+      <h2>
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+          className="flex w-full items-center justify-between py-3.5 text-left font-medium">
+          {title}
+          <ChevronDown aria-hidden
+            className={cx("size-4 text-muted transition-transform", open && "rotate-180")} />
+        </button>
+      </h2>
+      {open && <div className="pt-1 pb-8">{children}</div>}
+    </section>
+  );
+}
+
+/** Label and value pairs of one record. What is not filled in is left out. */
+export function Details({ items }: { items: [label: string, value: ReactNode][] }) {
+  const filled = items.filter(([, value]) => value && value !== "—");
+  if (filled.length === 0) return <p className="text-muted">No details yet.</p>;
+  return (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-3">
+      {filled.map(([label, value]) => (
         <div key={label} className="min-w-0">
           <dt className="text-sm text-muted">{label}</dt>
-          <dd className="break-words whitespace-pre-line">{value || "—"}</dd>
+          <dd className="break-words whitespace-pre-line">{value}</dd>
         </div>
       ))}
     </dl>

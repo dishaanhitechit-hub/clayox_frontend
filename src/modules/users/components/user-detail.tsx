@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { Details, PageHeader, Section } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
@@ -54,19 +55,16 @@ function Loaded({ user }: { user: User }) {
         </>}
         actions={<>
           {access.can("users.edit") && <Button onClick={() => setAsking("edit")}>Edit</Button>}
-          {access.isAdmin && mayChangeAccess && user.is_active && !user.is_locked && (
-            <Button onClick={() => setAsking("link")}>New password link</Button>
-          )}
-          {access.can("users.edit") && mayChangeAccess && (
-            <Button onClick={() => setAsking("active")}>
-              {user.is_active ? "Deactivate" : "Activate"}
-            </Button>
-          )}
-          {access.isSuperAdmin && !isMe && (
-            <Button onClick={() => setAsking("lock")}>
-              {user.is_locked ? "Unlock account" : "Lock account"}
-            </Button>
-          )}
+          <MoreMenu items={[
+            access.isAdmin && mayChangeAccess && user.is_active && !user.is_locked
+              && { label: "New password link", onClick: () => setAsking("link") },
+            access.can("users.edit") && mayChangeAccess && {
+              label: user.is_active ? "Deactivate" : "Activate", onClick: () => setAsking("active"),
+            },
+            access.isSuperAdmin && !isMe && {
+              label: user.is_locked ? "Unlock account" : "Lock account", onClick: () => setAsking("lock"),
+            },
+          ]} />
         </>} />
 
       <Section>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -26,7 +25,7 @@ const FILTERS = ["type", "state"] as const;
 const STATES = ["DRAFT", "ACTIVE", "INACTIVE"];
 
 export function WorkflowList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams(FILTERS);
   const types = useDocumentTypes().data ?? [];
   const { page, page_size, q } = params.query;
@@ -38,10 +37,9 @@ export function WorkflowList() {
   const typeName = (code: string) => types.find((item) => item.code === code)?.label ?? code;
   return (
     <>
-      <PageHeader title="Approval setup" description={`Who approves what in ${company.name}.`}
+      <PageHeader title="Approval setup"
         actions={access.can("approvals.configure") && (
-          <ButtonLink href="/approval-setup/new" look="primary"
-            icon={<Plus className="size-4" aria-hidden />}>Add workflow</ButtonLink>
+          <ButtonLink href="/approval-setup/new" look="primary">Add workflow</ButtonLink>
         )} />
       <SetupTabs />
       <DataTable query={useWorkflows(filter)} params={params} withStatus={false}
@@ -62,7 +60,7 @@ export function WorkflowList() {
           {
             header: "Workflow", cell: (row) => (
               <>
-                <Link href={`/approval-setup/${row.id}`} className="font-semibold break-words text-brand hover:underline">
+                <Link href={`/approval-setup/${row.id}`} className="font-medium break-words hover:underline">
                   {row.name}
                 </Link>
                 <span className="block text-sm text-muted">

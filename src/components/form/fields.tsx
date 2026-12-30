@@ -19,7 +19,7 @@ interface Common<T extends FieldValues> {
   optional?: boolean;
 }
 
-const INPUT = "min-h-10 w-full rounded-md border border-field bg-surface px-3 py-2 "
+const INPUT = "min-h-10 w-full rounded-md border border-field bg-surface px-3 py-1.5 lg:min-h-9 "
   + "placeholder:text-muted aria-invalid:border-danger disabled:bg-canvas disabled:text-muted";
 
 function Frame({ id, label, hint, error, optional, children }: {
@@ -28,7 +28,7 @@ function Frame({ id, label, hint, error, optional, children }: {
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-semibold">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium">
         {label}{optional && <span className="font-normal text-muted"> (optional)</span>}
       </label>
       {children}
@@ -118,7 +118,7 @@ export function CheckboxField<T extends FieldValues>(common: Common<T>) {
       <label htmlFor={id} className="flex items-start gap-2.5">
         <input {...rest} {...aria} type="checkbox" checked={Boolean(value)}
           className="mt-1 size-4 accent-brand" />
-        <span className="font-semibold">{common.label}</span>
+        <span className="font-medium">{common.label}</span>
       </label>
       {common.hint && <p id={`${id}-hint`} className="ml-6.5 text-sm text-muted">{common.hint}</p>}
       {error && <p id={`${id}-error`} className="mt-1 text-sm font-medium text-danger">{error}</p>}

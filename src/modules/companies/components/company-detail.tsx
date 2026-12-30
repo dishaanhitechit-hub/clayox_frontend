@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Badge, StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { Details, PageHeader, Section } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
@@ -46,9 +47,9 @@ function Loaded({ company }: { company: Company }) {
             </Button>
           )}
           <Button onClick={() => setAsking("edit")}>Edit</Button>
-          <Button onClick={() => setAsking("active")}>
-            {company.is_active ? "Deactivate" : "Activate"}
-          </Button>
+          <MoreMenu items={[{
+            label: company.is_active ? "Deactivate" : "Activate", onClick: () => setAsking("active"),
+          }]} />
         </>} />
       <Section>
         <Details items={[

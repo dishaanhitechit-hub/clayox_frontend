@@ -48,7 +48,7 @@ function ChangePassword() {
   const form = useForm({ resolver: zodResolver(changePasswordSchema), defaultValues: EMPTY });
   return (
     <Section title="Change password" description="Your other devices will be signed out.">
-      <div className="max-w-md p-4 sm:p-5">
+      <div className="max-w-md">
         <Form form={form} submit="Change password"
           onSubmit={async ({ current_password, new_password }) => {
             await change.mutateAsync({ current_password, new_password });
@@ -81,9 +81,9 @@ function Devices() {
         {query.data?.map((item) => {
           const name = deviceName(item.user_agent, item.client);
           return (
-            <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+            <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div>
-                <p className="flex flex-wrap items-center gap-2 font-semibold">
+                <p className="flex flex-wrap items-center gap-2 font-medium">
                   {name} {item.is_current && <Badge tone="brand">This device</Badge>}
                 </p>
                 <p className="text-sm text-muted">

@@ -3,15 +3,14 @@ import type { Access, Need } from "@/lib/access";
 export interface NavItem {
   href: string;
   label: string;
-  icon: "dashboard" | "approvals" | "projects" | "documents" | "procurement" | "requisitions"
-    | "orders" | "products" | "cost-centres" | "suppliers" | "departments" | "users" | "roles"
-    | "approval-setup" | "settings" | "companies";
   /** Any one of these is enough. */
   needs: Need[];
 }
 
 export interface NavGroup {
   label: string | null;
+  /** Closed at first, because it is needed less often. */
+  folded?: boolean;
   items: NavItem[];
 }
 
@@ -19,60 +18,62 @@ const GROUPS: NavGroup[] = [
   {
     label: null,
     items: [
-      { href: "/", label: "Dashboard", icon: "dashboard", needs: [] },
+      { href: "/", label: "Dashboard", needs: [] },
       // Approvals come from all companies of the person, so no company is needed.
-      { href: "/approvals", label: "Approvals", icon: "approvals", needs: [] },
-      { href: "/projects", label: "Projects", icon: "projects", needs: ["member"] },
+      { href: "/approvals", label: "Approvals", needs: [] },
+      { href: "/projects", label: "Projects", needs: ["member"] },
       // The API lists only documents this person may view, in any project.
-      { href: "/documents", label: "Documents", icon: "documents", needs: ["member"] },
+      { href: "/documents", label: "Documents", needs: ["member"] },
     ],
   },
   {
     label: "Procurement",
     items: [
       {
-        href: "/procurement", label: "Overview", icon: "procurement",
+        href: "/procurement", label: "Overview",
         needs: ["anywhere:requisitions.view", "anywhere:purchase_orders.view"],
       },
       {
-        href: "/requisitions", label: "Requisitions", icon: "requisitions",
+        href: "/requisitions", label: "Requisitions",
         needs: ["anywhere:requisitions.view"],
       },
       {
-        href: "/purchase-orders", label: "Purchase orders", icon: "orders",
+        href: "/purchase-orders", label: "Purchase orders",
         needs: ["anywhere:purchase_orders.view"],
       },
     ],
   },
   {
     label: "Master data",
+    folded: true,
     items: [
       // Every member may see products and the CC codes they can use.
-      { href: "/products", label: "Products", icon: "products", needs: ["member"] },
-      { href: "/cost-centres", label: "CC codes", icon: "cost-centres", needs: ["member"] },
-      { href: "/suppliers", label: "Suppliers", icon: "suppliers", needs: ["suppliers.view"] },
+      { href: "/products", label: "Products", needs: ["member"] },
+      { href: "/cost-centres", label: "CC codes", needs: ["member"] },
+      { href: "/suppliers", label: "Suppliers", needs: ["suppliers.view"] },
     ],
   },
   {
     label: "Company setup",
+    folded: true,
     items: [
-      { href: "/users", label: "Users", icon: "users", needs: ["users.view"] },
+      { href: "/users", label: "Users", needs: ["users.view"] },
       {
-        href: "/departments", label: "Departments", icon: "departments",
+        href: "/departments", label: "Departments",
         needs: ["departments.create", "departments.edit"],
       },
-      { href: "/roles", label: "Roles", icon: "roles", needs: ["company-admin"] },
+      { href: "/roles", label: "Roles", needs: ["company-admin"] },
       {
-        href: "/approval-setup", label: "Approval setup", icon: "approval-setup",
+        href: "/approval-setup", label: "Approval setup",
         needs: ["approvals.view"],
       },
-      { href: "/settings", label: "Settings", icon: "settings", needs: ["company-admin"] },
+      { href: "/settings", label: "Settings", needs: ["company-admin"] },
     ],
   },
   {
     label: "Clayox",
     items: [
-      { href: "/companies", label: "Companies", icon: "companies", needs: ["super-admin"] },
+      { href: "/companies", label: "Companies", needs: ["super-admin"] },
     ],
   },
 ];

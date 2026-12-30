@@ -65,7 +65,7 @@ function Account({ supplier }: { supplier: Supplier }) {
   if (editing || !saved) {
     return (
       <Section>
-        <div className="max-w-lg p-4 sm:p-5">
+        <div className="max-w-lg">
           <BankForm details={details} submit={saved ? "Save" : "Add bank details"}
             onCancel={saved ? () => setEditing(false) : undefined}
             onReload={async () => {
@@ -96,15 +96,15 @@ function Account({ supplier }: { supplier: Supplier }) {
             ["Account number", <span key="number" className="tabular-nums">{details.account_number}</span>],
             ["IFSC", details.ifsc], ["Bank", details.bank_name], ["Branch", details.branch],
           ]} />
-          <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3 sm:px-5">
+          <div className="flex flex-wrap gap-2 pt-3">
             <Button onClick={() => setDetails(null)}>Hide</Button>
             <Button onClick={() => setEditing(true)}>Change</Button>
           </div>
         </>
       ) : (
-        <div className="space-y-4 px-4 py-5 sm:px-5">
+        <div className="space-y-4">
           {problem && <Alert>{problem}</Alert>}
-          <p>Account <span className="font-semibold tabular-nums">{supplier.bank_account_masked}</span></p>
+          <p>Account <span className="font-medium tabular-nums">{supplier.bank_account_masked}</span></p>
           <p className="text-sm text-muted">
             Each time someone looks at the full number, it is written to the audit log.
           </p>

@@ -25,8 +25,8 @@ export function TaskCard({ task, revisionNo }: { task: Task; revisionNo: number 
   if (actions.length === 0) return null;
   const answering = actions.includes("clarification-reply");
   return (
-    <section aria-label="Your approval" className="mb-5 rounded-lg border border-brand/40 bg-brand-soft px-4 py-4 sm:px-5">
-      <h2 className="font-bold">
+    <section aria-label="Your approval" className="mb-10 rounded-lg bg-brand-soft p-4 sm:p-5">
+      <h2 className="font-semibold">
         {answering ? `${task.assignee.full_name} asks you a question`
           : task.status === "WAITING_REPLY" ? "Waiting for the answer to your question"
             : "This needs your approval"}
@@ -38,12 +38,12 @@ export function TaskCard({ task, revisionNo }: { task: Task; revisionNo: number 
       </p>
       {task.question && (
         <p className="mt-2 break-words whitespace-pre-line">
-          <span className="font-semibold">Question:</span> {task.question}
+          <span className="font-medium">Question:</span> {task.question}
         </p>
       )}
       {task.answer && (
         <p className="mt-1 break-words whitespace-pre-line">
-          <span className="font-semibold">Answer:</span> {task.answer}
+          <span className="font-medium">Answer:</span> {task.answer}
         </p>
       )}
       <div className="mt-3 flex flex-wrap gap-2">

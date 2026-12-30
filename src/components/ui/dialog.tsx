@@ -17,14 +17,14 @@ export function Dialog({ title, description, wide = false, onClose, children }: 
 }) {
   return (
     <HeadlessDialog open onClose={onClose} className="relative z-40 outline-none">
-      <DialogBackdrop className="fixed inset-0 bg-ink/45" />
+      <DialogBackdrop className="fixed inset-0 bg-ink/30" />
       <DialogPanel className="fixed inset-0 overflow-y-auto">
         <div className="flex min-h-full items-end justify-center sm:items-center sm:p-6">
           <div className={cx("w-full rounded-t-xl bg-surface p-5 shadow-xl sm:rounded-xl sm:p-6",
             wide ? "max-w-2xl" : "max-w-lg")}>
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
-                <DialogTitle className="text-lg font-bold">{title}</DialogTitle>
+                <DialogTitle className="text-lg font-semibold">{title}</DialogTitle>
                 {description && (
                   <Description as="div" className="mt-1 text-sm text-muted">{description}</Description>
                 )}

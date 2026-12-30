@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -21,9 +20,9 @@ export function CompanyList() {
   const [adding, setAdding] = useState(false);
   return (
     <>
-      <PageHeader title="Companies" description="Every company that uses Clayox."
+      <PageHeader title="Companies"
         actions={
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setAdding(true)}>Add company</Button>
         } />
       <DataTable query={query} params={params} searchLabel="Search name or code"
@@ -33,7 +32,7 @@ export function CompanyList() {
           {
             header: "Company", cell: (row) => (
               <>
-                <Link href={`/companies/${row.id}`} className="font-semibold text-brand hover:underline">
+                <Link href={`/companies/${row.id}`} className="font-medium hover:underline">
                   {row.name}
                 </Link>
                 <span className="block text-sm text-muted">{row.code}</span>

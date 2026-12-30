@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Table } from "@/components/data-table";
 import { LineTotals } from "@/components/line-totals";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { Section } from "@/components/ui/section";
 import { EmptyState, ErrorState, Loading } from "@/components/ui/states";
 import { isZero, plain } from "@/lib/decimal";
@@ -61,8 +62,8 @@ function Loaded({ requisition }: { requisition: RequisitionRecord }) {
           ["Priority", words(requisition.priority)],
           ["Remarks", requisition.remarks],
         ]}
+        more={<Traceability documentId={document.id} />}
         actions={<>
-          {button("cancel", "Cancel requisition")}
           {may("edit") && <ButtonLink href={`/requisitions/${document.id}/edit`}>Edit</ButtonLink>}
           {button("submit", "Send for approval", "primary")}
           {button("resubmit", "Send again", "primary")}
@@ -71,6 +72,10 @@ function Loaded({ requisition }: { requisition: RequisitionRecord }) {
               Make purchase order
             </ButtonLink>
           )}
+          <MoreMenu items={[may("cancel") && {
+            label: "Cancel requisition",
+            onClick: () => setAsking({ action: "cancel", version: document.row_version }),
+          }]} />
         </>}>
         <Section title="Items">
           {requisition.items.length === 0 ? <EmptyState title="No items yet" /> : (
@@ -79,7 +84,7 @@ function Loaded({ requisition }: { requisition: RequisitionRecord }) {
                 {
                   header: "Product", cell: (item) => (
                     <>
-                      <span className="font-semibold">{item.product_name}</span>
+                      <span className="font-medium">{item.product_name}</span>
                       <span className="block text-sm break-words text-muted">
                         {[item.product_code, item.description, item.specification].filter(Boolean).join(" · ")}
                       </span>
@@ -126,7 +131,6 @@ function Loaded({ requisition }: { requisition: RequisitionRecord }) {
             </>
           )}
         </Section>
-        <Traceability documentId={document.id} />
       </DocumentPage>
       {asking && (
         <ActionDialog look={LOOKS[asking.action]} onClose={() => setAsking(null)}

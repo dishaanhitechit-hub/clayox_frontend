@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { DataTable } from "@/components/data-table";
@@ -20,7 +19,7 @@ import { CreateCostCentreDialog, EditCostCentreDialog } from "./cost-centre-form
 type Asking = { what: "add" } | { what: "edit" | "active"; row: CostCentre } | null;
 
 export function CostCentreList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams();
   const query = useCostCentres(params.query);
   const setActive = useSetCostCentreActive();
@@ -32,9 +31,9 @@ export function CostCentreList() {
 
   return (
     <>
-      <PageHeader title="CC codes" description={`What ${company.name} books costs to.`}
+      <PageHeader title="CC codes"
         actions={access.canAnywhere("cost_centres.create") && (
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setAsking({ what: "add" })}>Add CC code</Button>
         )} />
       <DataTable query={query} params={params} searchLabel="Search code or name"
@@ -46,7 +45,7 @@ export function CostCentreList() {
           {
             header: "CC code", cell: (row) => (
               <>
-                <span className="font-semibold">{row.code}</span>
+                <span className="font-medium">{row.code}</span>
                 <span className="block text-sm text-muted">{row.name}</span>
               </>
             ),

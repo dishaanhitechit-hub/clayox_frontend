@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 
 import { DataTable } from "@/components/data-table";
@@ -19,7 +18,7 @@ export function RoleList() {
       <PageHeader title="Roles"
         description="A role is a set of permissions. Give it to people on their user page."
         actions={
-          <ButtonLink href="/roles/new" look="primary" icon={<Plus className="size-4" aria-hidden />}>
+          <ButtonLink href="/roles/new" look="primary">
             Add role
           </ButtonLink>
         } />
@@ -32,7 +31,7 @@ export function RoleList() {
           {
             header: "Role", cell: (row) => (
               <>
-                <Link href={`/roles/${row.id}`} className="font-semibold text-brand hover:underline">
+                <Link href={`/roles/${row.id}`} className="font-medium hover:underline">
                   {row.name}
                 </Link>
                 {row.description && (

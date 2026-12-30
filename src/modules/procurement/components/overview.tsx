@@ -16,7 +16,7 @@ import { formatAmount } from "@/utils/format";
 const FILTERS = ["project"] as const;
 
 export function ProcurementOverview() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams(FILTERS);
   const project = idOrEmpty(params.extra.project);
   const query = useCompanyQuery("procurement", ["overview", project],
@@ -28,13 +28,13 @@ export function ProcurementOverview() {
   const seesOrders = access.canAnywhere("purchase_orders.view");
   return (
     <>
-      <PageHeader title="Procurement" description={`Requisitions and purchase orders of ${company.name}.`}
+      <PageHeader title="Procurement"
         actions={<ProjectFilter value={project} onChange={(id) => params.change({ project: id })} />} />
       {!data && query.isPending && <Loading />}
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && (
         <div aria-busy={query.isPlaceholderData}>
-          <div className="mb-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+          <div className="mb-10 flex flex-wrap gap-x-16 gap-y-6">
             {seesRequisitions && (
               <Figure label="Requisitions still to order" total={data.requisitions_to_order}
                 href={link("/requisitions", { convertible: "yes" })} />
@@ -44,7 +44,7 @@ export function ProcurementOverview() {
                 href={link("/purchase-orders", { state: "APPROVED" })} />
             )}
           </div>
-          <div className="grid items-start gap-x-5 lg:grid-cols-2">
+          <div className="grid items-start gap-x-12 lg:grid-cols-2">
             {seesRequisitions && (
               <Totals title="Requisitions" rows={data.requisitions} currency={data.currency}
                 href={(state) => link("/requisitions", { state })} />
@@ -62,9 +62,9 @@ export function ProcurementOverview() {
 
 function Figure({ label, total, href }: { label: string; total: number; href: string }) {
   return (
-    <Link href={href} className="bg-surface px-4 py-4 hover:bg-canvas sm:px-5">
-      <span className="block text-sm text-muted">{label}</span>
-      <span className="text-2xl font-bold tabular-nums">{total}</span>
+    <Link href={href} className="group">
+      <span className="block text-2xl font-semibold tabular-nums">{total}</span>
+      <span className="text-sm text-muted group-hover:text-ink group-hover:underline">{label}</span>
     </Link>
   );
 }

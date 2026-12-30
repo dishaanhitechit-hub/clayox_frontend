@@ -5,6 +5,7 @@ import { useState } from "react";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { Details, PageHeader, Section } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
@@ -37,11 +38,9 @@ function Loaded({ project }: { project: Project }) {
           {access.canInProject("projects.edit", project.id) && (
             <Button onClick={() => setAsking("edit")}>Edit</Button>
           )}
-          {access.isSuperAdmin && (
-            <Button onClick={() => setAsking("active")}>
-              {project.is_active ? "Deactivate" : "Activate"}
-            </Button>
-          )}
+          <MoreMenu items={[access.isSuperAdmin && {
+            label: project.is_active ? "Deactivate" : "Activate", onClick: () => setAsking("active"),
+          }]} />
         </>} />
       <Section>
         <Details items={[

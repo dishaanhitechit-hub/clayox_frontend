@@ -142,10 +142,10 @@ function OrderForm({ order, start, onReload }: {
         router.push(`/purchase-orders/${saved.document.id}`);
       }}>
       <Section>
-        <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5">
+        <div className="grid gap-4 sm:grid-cols-2">
           {issued || !seesSuppliers ? (
             <div>
-              <p className="mb-1 text-sm font-semibold">Supplier</p>
+              <p className="mb-1 text-sm font-medium">Supplier</p>
               {order && <p className="py-1">{order.supplier.name}</p>}
               <p className="text-sm text-muted">
                 {issued ? "The supplier already has this order, so it cannot be another one."
@@ -175,7 +175,7 @@ function OrderForm({ order, start, onReload }: {
       </Section>
       <Section title="Lines">
         <AddRequisition projectId={projectId} onAdd={add} />
-        {listError && <p role="alert" className="px-4 pt-3 font-medium text-danger sm:px-5">{listError}</p>}
+        {listError && <p role="alert" className="mb-3 font-medium text-danger">{listError}</p>}
         {items.fields.length === 0 && (
           <EmptyState title="No lines yet">Choose an approved requisition above.</EmptyState>
         )}
@@ -220,7 +220,7 @@ function AddRequisition({ projectId, onAdd }: {
   }
 
   return (
-    <div className="border-b border-line px-4 py-3 sm:px-5">
+    <div className="pb-4">
       <div className="flex flex-wrap gap-2">
         <div className="min-w-48 grow sm:max-w-sm">
           <Combobox label="Approved requisition" placeholder="Find an approved requisition…" clearable
@@ -249,10 +249,10 @@ function LineFields({ form, index, onRemove }: {
     quantity: line.quantity, price: line.unit_price, rate: line.gst_rate, discount: line.discount,
   });
   return (
-    <li className="px-4 py-4 sm:px-5">
+    <li className="py-4 first:pt-0">
       <div className="mb-2 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-semibold break-words">{index + 1}. {product}</h3>
+          <h3 className="font-medium break-words">{index + 1}. {product}</h3>
           <p className="text-sm text-muted">
             {requisition} · up to {formatNumber(most)} {unit} can be ordered
           </p>
@@ -282,7 +282,7 @@ function LineFields({ form, index, onRemove }: {
       </div>
       <p className="mt-3 text-right text-sm text-muted">
         Estimate with GST:{" "}
-        <span className="font-semibold text-ink tabular-nums">
+        <span className="font-medium text-ink tabular-nums">
           {estimate ? formatMoney(estimate.total) : "—"}
         </span>
       </p>

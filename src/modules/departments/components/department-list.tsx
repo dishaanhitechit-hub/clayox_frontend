@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { DataTable } from "@/components/data-table";
@@ -16,7 +15,7 @@ import { useDepartments } from "@/modules/departments/hooks";
 import { CreateDepartmentDialog, EditDepartmentDialog } from "./department-form";
 
 export function DepartmentList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams();
   const query = useDepartments(params.query);
   const [adding, setAdding] = useState(false);
@@ -24,9 +23,9 @@ export function DepartmentList() {
 
   return (
     <>
-      <PageHeader title="Departments" description={`How ${company.name} is organised.`}
+      <PageHeader title="Departments"
         actions={access.can("departments.create") && (
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setAdding(true)}>Add department</Button>
         )} />
       <DataTable query={query} params={params} searchLabel="Search departments"
@@ -38,7 +37,7 @@ export function DepartmentList() {
           {
             header: "Name", cell: (row) => (
               <>
-                <span className="font-semibold">{row.name}</span>
+                <span className="font-medium">{row.name}</span>
                 {row.head_name && (
                   <span className="block text-sm text-muted md:hidden">Head: {row.head_name}</span>
                 )}

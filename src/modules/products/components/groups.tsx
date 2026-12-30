@@ -3,7 +3,6 @@
 /** Categories and units: two short lists that are kept in the same way. */
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { UseQueryResult } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -70,7 +69,7 @@ function GroupList<T extends { id: string; name: string; is_active: boolean; row
     <>
       <PageHeader title={title} description={hint}
         actions={mayEdit && (
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setOpen({})}>Add {singular}</Button>
         )} />
       <ProductTabs />
@@ -81,7 +80,7 @@ function GroupList<T extends { id: string; name: string; is_active: boolean; row
           {
             header: "Name", cell: (row) => (
               <>
-                <span className="font-semibold">{code?.(row) ?? row.name}</span>
+                <span className="font-medium">{code?.(row) ?? row.name}</span>
                 {code && <span className="block text-sm text-muted">{row.name}</span>}
               </>
             ),

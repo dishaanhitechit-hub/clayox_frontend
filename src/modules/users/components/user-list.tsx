@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -18,19 +17,19 @@ import { CreateUserDialog } from "./user-form";
 import { PasswordLinkDialog } from "./password-link-dialog";
 
 export function UserList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams();
   const query = useUsers(params.query);
   const [adding, setAdding] = useState(false);
   const [created, setCreated] = useState<UserCreated | null>(null);
 
   const add = access.can("users.create") && (
-    <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+    <Button look="primary"
       onClick={() => setAdding(true)}>Add user</Button>
   );
   return (
     <>
-      <PageHeader title="Users" description={`People who can work in ${company.name}.`} actions={add} />
+      <PageHeader title="Users" actions={add} />
       <DataTable query={query} params={params} searchLabel="Search name or email" caption="Users"
         rowKey={(user) => user.id}
         empty={<EmptyState title="No users yet">Add the first person to this company.</EmptyState>}
@@ -56,7 +55,7 @@ function NameCell({ user }: { user: User }) {
   return (
     <>
       <span className="flex flex-wrap items-center gap-2">
-        <Link href={`/users/${user.id}`} className="font-semibold text-brand hover:underline">
+        <Link href={`/users/${user.id}`} className="font-medium hover:underline">
           {user.full_name}
         </Link>
         {user.is_company_admin && <Badge tone="brand">Company Admin</Badge>}

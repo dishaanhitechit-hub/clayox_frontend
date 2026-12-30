@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { Section } from "@/components/ui/section";
+import { FoldedSection } from "@/components/ui/section";
 import { EmptyState, ErrorState, Loading } from "@/components/ui/states";
 import { useCompanyQuery } from "@/hooks/use-company-data";
 import { isZero } from "@/lib/decimal";
@@ -15,7 +15,7 @@ import { formatNumber } from "@/utils/format";
 export function Traceability({ documentId }: { documentId: string }) {
   const query = useCompanyQuery("procurement", ["trace", documentId], (id) => getTrace(id, documentId));
   return (
-    <Section title="From requisition to order">
+    <FoldedSection title="From requisition to order">
       {query.isPending && <Loading />}
       {!query.data && query.isError && (
         <ErrorState error={query.error} onRetry={() => query.refetch()} />
@@ -25,7 +25,7 @@ export function Traceability({ documentId }: { documentId: string }) {
       )}
       <ul className="divide-y divide-line">
         {query.data?.map((requisition) => (
-          <li key={requisition.document.id} className="px-4 py-4 sm:px-5">
+          <li key={requisition.document.id} className="py-4 first:pt-0">
             <p><DocumentLink document={requisition.document} currentId={documentId} /></p>
             <ul className="mt-2 space-y-3">
               {requisition.items.map((item) => (
@@ -49,7 +49,7 @@ export function Traceability({ documentId }: { documentId: string }) {
           </li>
         ))}
       </ul>
-    </Section>
+    </FoldedSection>
   );
 }
 
@@ -74,8 +74,8 @@ function OrderLine({ order, unit, currentId }: {
 function DocumentLink({ document, currentId }: { document: TracedDocument; currentId: string }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
-      {document.id === currentId ? <span className="font-semibold">{document.doc_number}</span> : (
-        <Link href={documentHref(document.doc_type, document.id)} className="font-semibold text-brand hover:underline">
+      {document.id === currentId ? <span className="font-medium">{document.doc_number}</span> : (
+        <Link href={documentHref(document.doc_type, document.id)} className="font-medium hover:underline">
           {document.doc_number}
         </Link>
       )}

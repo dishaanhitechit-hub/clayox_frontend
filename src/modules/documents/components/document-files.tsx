@@ -65,7 +65,7 @@ export function DocumentFiles({ documentId, canEdit }: { documentId: string; can
             header: "File", cell: (file) => (
               <>
                 <button type="button" onClick={() => open(file)} title="Download"
-                  className="text-left font-semibold break-all text-brand hover:underline">
+                  className="text-left font-medium break-all hover:underline">
                   {file.file_name}
                 </button>
                 <span className="block text-sm text-muted">{formatSize(file.size)}</span>

@@ -39,9 +39,9 @@ const isApprover = (task: TaskSummary) => !["DELEGATED", "REASSIGNED"].includes(
 
 function CycleItem({ cycle }: { cycle: Cycle }) {
   return (
-    <li className="px-4 py-4 sm:px-5">
+    <li className="py-4 first:pt-0">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h3 className="font-semibold">Round {cycle.cycle_no}</h3>
+        <h3 className="font-medium">Round {cycle.cycle_no}</h3>
         <Badge tone={TONES[cycle.status]}>{CYCLE_STATUS[cycle.status] ?? words(cycle.status)}</Badge>
       </div>
       <p className="text-sm text-muted">
@@ -51,7 +51,7 @@ function CycleItem({ cycle }: { cycle: Cycle }) {
       </p>
       {cycle.problems.length > 0 && (
         <Alert tone="warn" className="mt-3">
-          <p className="font-semibold">Nobody can approve this yet. An admin has to correct the setup.</p>
+          <p className="font-medium">Nobody can approve this yet. An admin has to correct the setup.</p>
           {cycle.problems.map((problem) => (
             <p key={problemWords(problem)}>{problemWords(problem)}</p>
           ))}
@@ -75,7 +75,7 @@ function CycleItem({ cycle }: { cycle: Cycle }) {
       </ol>
       {cycle.entries.length > 0 && (
         <details className="mt-3 text-sm">
-          <summary className="font-medium text-brand">Every step</summary>
+          <summary className="text-muted hover:text-ink">Every step</summary>
           <ol className="mt-2 space-y-1">
             {cycle.entries.map((entry) => (
               <li key={entry.id} className="break-words">

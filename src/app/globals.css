@@ -4,11 +4,11 @@
 @theme {
   --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #f4f6f7;
+  --color-canvas: #f6f7f7;
   --color-surface: #ffffff;
-  --color-ink: #17232d;
+  --color-ink: #1a2127;
   --color-muted: #566573;
-  --color-line: #dce2e6;
+  --color-line: #e6e9eb;
   --color-field: #87949f;
   --color-brand: #0b5a6b;
   --color-brand-dark: #08424f;
@@ -22,7 +22,7 @@
 }
 
 @layer base {
-  html { background: var(--color-canvas); color: var(--color-ink); }
+  html { background: var(--color-surface); color: var(--color-ink); }
   body { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
   button:not(:disabled), [role="option"], summary { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }

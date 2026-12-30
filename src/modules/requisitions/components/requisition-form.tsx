@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useFieldArray, useForm, useWatch, type Control, type UseFormReturn } from "react-hook-form";
@@ -98,7 +98,7 @@ function RequisitionForm({ requisition, onReload }: {
         router.push(`/requisitions/${saved.document.id}`);
       }}>
       <Section>
-        <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5">
+        <div className="grid gap-4 sm:grid-cols-2">
           {!requisition && (
             <ComboboxField control={control} name="project_id" label="Project"
               source={[company.id, "projects", "requisitions"]}
@@ -129,14 +129,14 @@ function RequisitionForm({ requisition, onReload }: {
         </div>
       </Section>
       <Section title="Items">
-        {listError && <p role="alert" className="px-4 pt-3 font-medium text-danger sm:px-5">{listError}</p>}
+        {listError && <p role="alert" className="mb-3 font-medium text-danger">{listError}</p>}
         <ol className="divide-y divide-line">
           {items.fields.map((field, index) => (
             <ItemFields key={field.id} form={form} index={index} onRemove={() => items.remove(index)} />
           ))}
         </ol>
-        <div className="border-t border-line px-4 py-3 sm:px-5">
-          <Button icon={<Plus className="size-4" aria-hidden />} onClick={() => items.append(newItem())}>
+        <div className="pt-3">
+          <Button onClick={() => items.append(newItem())}>
             Add item
           </Button>
         </div>
@@ -158,9 +158,9 @@ function ItemFields({ form, index, onRemove }: {
     quantity: line.quantity, price: line.est_unit_price, rate: line.tax_rate,
   });
   return (
-    <li className="px-4 py-4 sm:px-5">
+    <li className="py-4 first:pt-0">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <h3 className="font-semibold">Line {index + 1}</h3>
+        <h3 className="font-medium">Line {index + 1}</h3>
         <Button look="quiet" onClick={onRemove} aria-label={`Remove line ${index + 1}`}
           icon={<Trash2 className="size-4" aria-hidden />}>Remove</Button>
       </div>
@@ -203,7 +203,7 @@ function ItemFields({ form, index, onRemove }: {
       </div>
       <p className="mt-3 text-right text-sm text-muted">
         Estimate with GST:{" "}
-        <span className="font-semibold text-ink tabular-nums">
+        <span className="font-medium text-ink tabular-nums">
           {estimate ? formatMoney(estimate.total) : "—"}
         </span>
       </p>

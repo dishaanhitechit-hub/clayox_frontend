@@ -5,6 +5,7 @@ import { useState } from "react";
 import { SetActiveDialog } from "@/components/set-active-dialog";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { Details, PageHeader, Section } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import { useCompany } from "@/contexts/company-context";
@@ -30,9 +31,9 @@ export function SupplierDetail({ supplierId }: { supplierId: string }) {
         actions={access.can("suppliers.edit") && (
           <>
             <Button onClick={() => setAsking("edit")}>Edit</Button>
-            <Button onClick={() => setAsking("active")}>
-              {supplier.is_active ? "Deactivate" : "Activate"}
-            </Button>
+            <MoreMenu items={[{
+              label: supplier.is_active ? "Deactivate" : "Activate", onClick: () => setAsking("active"),
+            }]} />
           </>
         )} />
       <Section>
@@ -49,9 +50,9 @@ export function SupplierDetail({ supplierId }: { supplierId: string }) {
           {supplier.bank_account_masked ? "View or change" : "Add bank details"}
         </ButtonLink>
       )}>
-        <p className="px-4 py-4 sm:px-5">
+        <p className="py-4 first:pt-0">
           {supplier.bank_account_masked
-            ? <>Account <span className="font-semibold tabular-nums">{supplier.bank_account_masked}</span></>
+            ? <>Account <span className="font-medium tabular-nums">{supplier.bank_account_masked}</span></>
             : "No bank details saved."}
         </p>
       </Section>

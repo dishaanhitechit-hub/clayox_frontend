@@ -39,7 +39,7 @@ export function ProjectMembers({ project }: { project: Project }) {
 
   return (
     <Section title="Members" description="Members see this project. A role decides what else they may do in it.">
-      <div className="flex flex-wrap gap-2 border-b border-line px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap gap-2 pb-4">
         <div className="min-w-48 grow sm:max-w-sm">
           <Combobox label="Person to add" placeholder="Find a person to add…" value={chosen}
             onChange={setChosen} clearable source={[company.id, "available", project.id]}
@@ -55,7 +55,7 @@ export function ProjectMembers({ project }: { project: Project }) {
           {
             header: "Name", cell: (user) => (
               <>
-                <span className="font-semibold">{user.full_name}</span>
+                <span className="font-medium">{user.full_name}</span>
                 <span className="block text-sm break-all text-muted">{user.email}</span>
               </>
             ),

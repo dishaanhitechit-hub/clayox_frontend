@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Table } from "@/components/data-table";
 import { LineTotals } from "@/components/line-totals";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { Section } from "@/components/ui/section";
 import { Alert, ErrorState, Loading } from "@/components/ui/states";
 import { isZero, plain } from "@/lib/decimal";
@@ -80,13 +81,17 @@ function Loaded({ order }: { order: OrderRecord }) {
             && `${formatDateTime(order.issued_at)}, revision ${order.issued_revision_no}`],
           ["Remarks", order.remarks],
         ]}
+        more={<Traceability documentId={document.id} />}
         actions={<>
-          {button("cancel", "Cancel order")}
           {button("revise", "Change issued order")}
           {may("edit") && <ButtonLink href={`/purchase-orders/${document.id}/edit`}>Edit</ButtonLink>}
           {button("submit", "Send for approval", "primary")}
           {button("resubmit", "Send again", "primary")}
           {button("issue", "Issue", "primary")}
+          <MoreMenu items={[may("cancel") && {
+            label: "Cancel order",
+            onClick: () => setAsking({ action: "cancel", version: document.row_version }),
+          }]} />
         </>}>
         {differs && document.status !== "CANCELLED" && (
           <Alert tone="info" className="mb-5">
@@ -98,11 +103,11 @@ function Loaded({ order }: { order: OrderRecord }) {
             {
               header: "Product", cell: (item) => (
                 <>
-                  <span className="font-semibold">{item.product_name}</span>
+                  <span className="font-medium">{item.product_name}</span>
                   <span className="block text-sm break-words text-muted">
                     {[item.product_code, item.description, item.specification].filter(Boolean).join(" · ")}
                   </span>
-                  <Link href={`/requisitions/${item.requisition_id}`} className="block text-sm text-brand hover:underline">
+                  <Link href={`/requisitions/${item.requisition_id}`} className="block text-sm underline decoration-field underline-offset-4 hover:decoration-ink">
                     {item.requisition_number}
                   </Link>
                   <span className="block text-sm text-muted md:hidden">
@@ -151,7 +156,6 @@ function Loaded({ order }: { order: OrderRecord }) {
             ["Total", money(order.total)],
           ]} />
         </Section>
-        <Traceability documentId={document.id} />
       </DocumentPage>
       {asking && (
         <ActionDialog look={LOOKS[asking.action]} onClose={() => setAsking(null)}

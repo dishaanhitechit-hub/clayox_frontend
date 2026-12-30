@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { Details, PageHeader, Section } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
@@ -47,10 +48,11 @@ export function WorkflowDetail({ workflowId }: { workflowId: string }) {
             <ButtonLink href={`/approval-setup/${workflow.id}/edit`}>
               {workflow.status === "DRAFT" ? "Edit" : "New version"}
             </ButtonLink>
-            {workflow.status === "DRAFT" && <Button onClick={() => ask("delete")}>Delete</Button>}
             <Button look={active ? "secondary" : "primary"} onClick={() => ask("active")}>
               {active ? "Deactivate" : "Activate"}
             </Button>
+            <MoreMenu items={[workflow.status === "DRAFT"
+              && { label: "Delete", onClick: () => ask("delete") }]} />
           </>
         )} />
       <Section>
@@ -98,8 +100,8 @@ function Band({ rule }: { rule: Rule }) {
     <Section title={bandWords(rule)}>
       <ol className="divide-y divide-line">
         {rule.levels.map((level) => (
-          <li key={level.level_no} className="px-4 py-3 sm:px-5">
-            <p className="font-semibold">{levelName(level)}</p>
+          <li key={level.level_no} className="py-3">
+            <p className="font-medium">{levelName(level)}</p>
             <ul className="list-inside list-disc">
               {level.approvers.map((approver, index) => <li key={index}>{approverWords(approver)}</li>)}
             </ul>

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Pager, Table } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { Section } from "@/components/ui/section";
+import { FoldedSection } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import type { RevisionRecord } from "@/modules/documents/api";
 import { useRevision, useRevisions } from "@/modules/documents/hooks";
@@ -20,12 +20,12 @@ export function DocumentRevisions({ documentId }: { documentId: string }) {
   const query = useRevisions(documentId, page);
   const { data } = query;
   return (
-    <Section title="Revisions" description="Every saved version of the content. Newest first.">
+    <FoldedSection title="Revisions">
       {!data && query.isPending && <Loading />}
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && (
         <Table caption="Revisions" rows={data.rows} rowKey={(row) => String(row.revision_no)} columns={[
-          { header: "Revision", cell: (row) => <span className="font-semibold">{row.revision_no}</span> },
+          { header: "Revision", cell: (row) => <span className="font-medium">{row.revision_no}</span> },
           {
             header: "Saved by", cell: (row) => (
               <>
@@ -52,7 +52,7 @@ export function DocumentRevisions({ documentId }: { documentId: string }) {
           <Revision documentId={documentId} revisionNo={shown} />
         </Dialog>
       )}
-    </Section>
+    </FoldedSection>
   );
 }
 
@@ -73,12 +73,12 @@ export function RevisionContent({ revision }: { revision: RevisionRecord }) {
       </p>
       {revision.changes.length > 0 && (
         <section className="mb-5">
-          <h3 className="mb-2 font-bold">What changed</h3>
+          <h3 className="mb-2 font-semibold">What changed</h3>
           <ul className="divide-y divide-line rounded-md border border-line">
             {/* A removed row and a new one can have the same path. */}
             {revision.changes.map((change, index) => (
               <li key={index} className="px-3 py-2.5">
-                <p className="mb-1 text-sm font-semibold break-words">{pathWords(change.path)}</p>
+                <p className="mb-1 text-sm font-medium break-words">{pathWords(change.path)}</p>
                 <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
                   <div className="min-w-0">
                     <dt className="text-sm text-muted">Before</dt>
@@ -95,7 +95,7 @@ export function RevisionContent({ revision }: { revision: RevisionRecord }) {
         </section>
       )}
       <section>
-        <h3 className="mb-2 font-bold">Full content</h3>
+        <h3 className="mb-2 font-semibold">Full content</h3>
         <div className="rounded-md border border-line px-3 py-2.5"><Content value={revision.snapshot} /></div>
       </section>
     </>

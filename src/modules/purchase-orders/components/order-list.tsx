@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -20,7 +19,7 @@ import { formatAmount, formatDay } from "@/utils/format";
 const FILTERS = ["state", "project", "mine"] as const;
 
 export function OrderList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams(FILTERS);
   const { page, page_size, q } = params.query;
   const state = oneOf(ORDER_STATUSES, params.extra.state);
@@ -32,10 +31,9 @@ export function OrderList() {
   }), [page, page_size, q, state, project, mine]);
   return (
     <>
-      <PageHeader title="Purchase orders" description={`What ${company.name} orders from suppliers.`}
+      <PageHeader title="Purchase orders"
         actions={access.canAnywhere("purchase_orders.create") && (
-          <ButtonLink href="/purchase-orders/new" look="primary"
-            icon={<Plus className="size-4" aria-hidden />}>Add purchase order</ButtonLink>
+          <ButtonLink href="/purchase-orders/new" look="primary">Add purchase order</ButtonLink>
         )} />
       <DataTable query={useOrders(filter)} params={params} withStatus={false}
         filtered={Boolean(state || project || mine)} searchLabel="Search number or supplier"
@@ -55,7 +53,7 @@ export function OrderList() {
           {
             header: "Purchase order", cell: ({ document, supplier }) => (
               <>
-                <Link href={`/purchase-orders/${document.id}`} className="font-semibold break-words text-brand hover:underline">
+                <Link href={`/purchase-orders/${document.id}`} className="font-medium break-words hover:underline">
                   {document.doc_number}
                 </Link>
                 <span className="block text-sm break-words text-muted">{supplier.name}</span>

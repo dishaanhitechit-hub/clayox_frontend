@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Pager } from "@/components/data-table";
-import { Section } from "@/components/ui/section";
+import { FoldedSection } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import type { TimelineEntry } from "@/modules/documents/api";
 import { useHistory } from "@/modules/documents/hooks";
@@ -14,16 +14,16 @@ export function DocumentHistory({ documentId }: { documentId: string }) {
   const query = useHistory(documentId, page);
   const { data } = query;
   return (
-    <Section title="History" description="Oldest first.">
+    <FoldedSection title="History">
       {!data && query.isPending && <Loading />}
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && (
-        <ol className="px-4 py-4 sm:px-5" aria-busy={query.isPlaceholderData}>
+        <ol className="py-4 first:pt-0" aria-busy={query.isPlaceholderData}>
           {data.rows.map((entry) => <Entry key={entry.id} entry={entry} />)}
         </ol>
       )}
       {data && <Pager {...data} onPage={setPage} />}
-    </Section>
+    </FoldedSection>
   );
 }
 
@@ -33,7 +33,7 @@ function Entry({ entry }: { entry: TimelineEntry }) {
     <li className="relative border-l border-line pb-5 pl-5 last:border-transparent last:pb-0">
       <span className="absolute top-1.5 -left-1.25 size-2.5 rounded-full bg-brand" aria-hidden />
       <p className="break-words">
-        <span className="font-semibold">{entry.label}</span>
+        <span className="font-medium">{entry.label}</span>
         {extra && <span> · {extra}</span>}
       </p>
       <p className="text-sm text-muted">

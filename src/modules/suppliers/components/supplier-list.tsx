@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -18,16 +17,16 @@ import { useSuppliers } from "@/modules/suppliers/hooks";
 import { CreateSupplierDialog } from "./supplier-form";
 
 export function SupplierList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const router = useRouter();
   const params = useListParams();
   const query = useSuppliers(params.query);
   const [adding, setAdding] = useState(false);
   return (
     <>
-      <PageHeader title="Suppliers" description={`Who ${company.name} buys from.`}
+      <PageHeader title="Suppliers"
         actions={access.can("suppliers.create") && (
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setAdding(true)}>Add supplier</Button>
         )} />
       <DataTable query={query} params={params} searchLabel="Search suppliers"
@@ -39,7 +38,7 @@ export function SupplierList() {
           {
             header: "Supplier", cell: (row) => (
               <>
-                <Link href={`/suppliers/${row.id}`} className="font-semibold break-words text-brand hover:underline">
+                <Link href={`/suppliers/${row.id}`} className="font-medium break-words hover:underline">
                   {row.name}
                 </Link>
                 <span className="block text-sm text-muted">{row.code}</span>

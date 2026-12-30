@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -59,7 +58,7 @@ export function Delegations() {
         description="While you are away, new approvals for you go to a colleague."
         actions={<>
           <ButtonLink href="/approvals">Back to approvals</ButtonLink>
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setAdding(true)}>Arrange cover</Button>
         </>} />
       <DataTable query={query} params={params} withStatus={false} caption="Cover while away"
@@ -75,7 +74,7 @@ export function Delegations() {
           {
             header: "Who", cell: (row) => (
               <>
-                <span className="font-semibold">{row.delegate.full_name}</span>
+                <span className="font-medium">{row.delegate.full_name}</span>
                 {" for "}{row.delegator.full_name}
                 {row.reason && <span className="block text-sm break-words text-muted">{row.reason}</span>}
                 <span className="block text-sm text-muted md:hidden">

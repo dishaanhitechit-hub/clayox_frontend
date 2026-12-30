@@ -23,7 +23,7 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
   caption: string; rows: T[]; columns: Column<T>[]; rowKey: (row: T) => string;
 }) {
   const look = (column: Column<T>) =>
-    cx("px-4 sm:px-5", column.wide && "hidden md:table-cell", column.align === "right" && "text-right");
+    cx("px-3 first:pl-0 last:pr-0", column.wide && "hidden md:table-cell", column.align === "right" && "text-right");
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left">
@@ -31,7 +31,7 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
         <thead>
           <tr className="border-b border-line text-sm text-muted">
             {columns.map((column) => (
-              <th key={column.header} scope="col" className={cx("py-2.5 font-medium", look(column))}>
+              <th key={column.header} scope="col" className={cx("py-2 font-normal", look(column))}>
                 {column.header}
               </th>
             ))}
@@ -39,7 +39,7 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="border-b border-line last:border-0 hover:bg-canvas/70">
+            <tr key={rowKey(row)} className="border-b border-line last:border-0">
               {columns.map((column) => (
                 <td key={column.header} className={cx("py-3 align-middle", look(column))}>
                   {column.cell(row)}
@@ -85,30 +85,41 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
   const { change } = params;
   useEffect(() => { if (tooFar) change({ page: lastPage }); }, [tooFar, lastPage, change]);
 
+  const [showFilters, setShowFilters] = useState(filtered);
+
   return (
-    <section className="rounded-lg border border-line bg-surface">
+    <section>
       {(searchLabel || withStatus || filters) && (
-      <div className="flex flex-wrap gap-3 border-b border-line p-3 sm:px-5">
+      <div className="mb-4 flex flex-wrap gap-2">
         {searchLabel && (
           <SearchBox label={searchLabel} value={params.q} onChange={(q) => change({ q })} />
         )}
         {withStatus && (
           <select aria-label="Status" value={params.status}
             onChange={(event) => change({ status: event.target.value as StatusFilter })}
-            className="min-h-10 rounded-md border border-field bg-surface px-3 text-sm">
+            className="min-h-10 rounded-md border border-field bg-surface px-3 text-sm lg:min-h-9">
             <option value="all">Active and inactive</option>
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
         )}
-        {filters}
+        {filters && (
+          <Button aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}
+            className="font-normal!">
+            Filters
+            {filtered && <span className="size-1.5 rounded-full bg-brand"><span className="sr-only">in use</span></span>}
+          </Button>
+        )}
+        {filters && showFilters && (
+          <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">{filters}</div>
+        )}
       </div>
       )}
       {!data && query.isPending && <Loading />}
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && data.rows.length === 0 && (
         narrowed
-          ? <p className="px-4 py-12 text-center text-muted">Nothing matches this search.</p>
+          ? <p className="py-8 text-muted">Nothing matches this search.</p>
           : empty
       )}
       {data && data.rows.length > 0 && (
@@ -129,17 +140,17 @@ export function Pager({ page, total, pageSize, onPage }: {
 }) {
   const lastPage = Math.max(1, Math.ceil(total / pageSize));
   const first = (page - 1) * pageSize + 1;
+  // One page needs no line about pages. A screen reader still hears how many there are.
+  if (lastPage === 1) return <p aria-live="polite" className="sr-only">{total} in total</p>;
   return (
-    <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t border-line px-4 py-2.5 text-sm text-muted sm:px-5">
+    <nav aria-label="Pages" className="flex items-center justify-between gap-3 pt-3 text-sm text-muted">
       <p aria-live="polite">{first}–{Math.min(page * pageSize, total)} of {total}</p>
-      {lastPage > 1 && (
-        <div className="flex gap-2">
-          <Button disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Previous page"
-            icon={<ChevronLeft className="size-4" aria-hidden />} />
-          <Button disabled={page >= lastPage} onClick={() => onPage(page + 1)} aria-label="Next page"
-            icon={<ChevronRight className="size-4" aria-hidden />} />
-        </div>
-      )}
+      <div className="flex gap-2">
+        <Button disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Previous page"
+          icon={<ChevronLeft className="size-4" aria-hidden />} />
+        <Button disabled={page >= lastPage} onClick={() => onPage(page + 1)} aria-label="Next page"
+          icon={<ChevronRight className="size-4" aria-hidden />} />
+      </div>
     </nav>
   );
 }
@@ -165,10 +176,10 @@ function SearchBox({ label, value, onChange }: {
   return (
     <label className="relative min-w-0 grow sm:max-w-xs">
       <span className="sr-only">{label}</span>
-      <Search className="pointer-events-none absolute top-3 left-3 size-4 text-muted" aria-hidden />
+      <Search className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted" aria-hidden />
       <input type="search" value={text} maxLength={100} placeholder={label}
         onChange={(event) => setText(event.target.value)}
-        className="min-h-10 w-full rounded-md border border-field bg-surface pr-3 pl-9 text-sm placeholder:text-muted" />
+        className="min-h-10 w-full rounded-md border border-field bg-surface lg:min-h-9 pr-3 pl-9 text-sm placeholder:text-muted" />
     </label>
   );
 }

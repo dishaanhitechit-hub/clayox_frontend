@@ -19,11 +19,11 @@ export function PermissionPicker({ value, onChange, error }: {
 
   return (
     <div>
-      <p className="text-sm font-semibold">Permissions</p>
+      <p className="text-sm font-medium">Permissions</p>
       {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
       {query.isPending && <Loading />}
       {query.isError && !query.data && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
-      <div className="mt-2 divide-y divide-line rounded-md border border-line">
+      <div className="mt-1 divide-y divide-line">
         {query.data?.map((module) => (
           <Module key={module.module} module={module} chosen={chosen} onSet={set} />
         ))}
@@ -38,9 +38,9 @@ function Module({ module, chosen, onSet }: {
   const keys = module.permissions.map((item) => item.key);
   const count = keys.filter((key) => chosen.has(key)).length;
   return (
-    <fieldset className="px-4 py-3">
+    <fieldset className="py-3">
       <legend className="sr-only">{module.label}</legend>
-      <label className="flex items-center gap-2.5 font-semibold">
+      <label className="flex items-center gap-2.5 font-medium">
         <input type="checkbox" className="size-4 accent-brand" checked={count === keys.length}
           aria-label={`Everything in ${module.label}`}
           ref={(box) => { if (box) box.indeterminate = count > 0 && count < keys.length; }}

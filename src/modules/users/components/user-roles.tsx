@@ -53,7 +53,7 @@ export function UserRoles({ user }: { user: User }) {
       )}
       {data && data.assignments.length > 0 && (
         <Table caption="Roles" rows={data.assignments} rowKey={keyOf} columns={[
-          { header: "Role", cell: (item) => <span className="font-semibold">{item.role_name}</span> },
+          { header: "Role", cell: (item) => <span className="font-medium">{item.role_name}</span> },
           {
             header: "Where", cell: (item) => item.project_id
               ? <ProjectName id={item.project_id} /> : "Whole company",

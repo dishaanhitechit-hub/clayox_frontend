@@ -34,7 +34,7 @@ export function WorkflowPreview({ workflowId }: { workflowId: string }) {
   const { control } = form;
   return (
     <Section title="Try it out" description="Who would approve an example document today? Nothing is saved.">
-      <div className="grid gap-6 p-4 sm:p-5 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Form form={form} submit="Show approvers"
           onSubmit={async (values) => {
             setResult(null);
@@ -54,7 +54,7 @@ export function WorkflowPreview({ workflowId }: { workflowId: string }) {
         <div aria-live="polite">
           {result && (
             <>
-              <p className="font-semibold">{bandWords(result)}</p>
+              <p className="font-medium">{bandWords(result)}</p>
               <ol className="mt-3 space-y-3">
                 {result.levels.map((level) => (
                   <li key={level.level_no}>

@@ -40,11 +40,13 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
  * The frame around every document. A type adds its own details, its items
  * (children) and its actions.
  */
-export function DocumentPage({ document, details = [], actions, children }: {
+export function DocumentPage({ document, details = [], actions, children, more }: {
   document: DocumentRecord;
   details?: [label: string, value: ReactNode][];
   actions?: ReactNode;
   children?: ReactNode;
+  /** Folded parts, for what few people need. */
+  more?: ReactNode;
 }) {
   return (
     <>
@@ -55,22 +57,22 @@ export function DocumentPage({ document, details = [], actions, children }: {
       <Section>
         <Details items={[
           ["Project", (
-            <Link key="project" href={`/projects/${document.project.id}`} className="text-brand hover:underline">
+            <Link key="project" href={`/projects/${document.project.id}`} className="underline decoration-field underline-offset-4 hover:decoration-ink">
               {document.project.name}
             </Link>
           )],
-          ["Department", <DepartmentName key="department" id={document.department_id} />],
+          ["Department", document.department_id
+            && <DepartmentName key="department" id={document.department_id} />],
           ["Amount", formatAmount(document.amount, document.currency)],
           ...details,
-          ["Created by", document.created_by.full_name],
-          ["Created", formatDateTime(document.created_at)],
-          ["Last change", formatDateTime(document.updated_at)],
+          ["Created", `${document.created_by.full_name}, ${formatDateTime(document.created_at)}`],
         ]} />
       </Section>
       {children}
       {/* The API says what this person may do with this document now. */}
       <DocumentFiles documentId={document.id} canEdit={document.available_actions.includes("edit")} />
       <ApprovalHistory documentId={document.id} />
+      {more}
       <DocumentRevisions documentId={document.id} />
       <DocumentHistory documentId={document.id} />
     </>

@@ -3,11 +3,7 @@
 import {
   Dialog, DialogBackdrop, DialogPanel, Menu, MenuButton, MenuItem, MenuItems,
 } from "@headlessui/react";
-import {
-  Boxes, Building2, ChartColumn, ChevronDown, ClipboardList, FileText, FolderKanban, Inbox,
-  LayoutDashboard, LogOut, Menu as MenuIcon, Network, Settings, ShieldCheck, ShoppingCart, Tags,
-  Truck, UserRound, Users, Workflow, X, type LucideIcon,
-} from "lucide-react";
+import { ChevronDown, ChevronsUpDown, Menu as MenuIcon, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
@@ -19,81 +15,95 @@ import { useToast } from "@/components/ui/toast";
 import { useMe } from "@/contexts/auth-context";
 import { useCompanyState } from "@/contexts/company-context";
 import { cx } from "@/lib/cx";
-import { isCurrent, visibleNavigation, type NavItem } from "@/lib/navigation";
+import { isCurrent, visibleNavigation, type NavGroup } from "@/lib/navigation";
 import { useInboxCount } from "@/modules/approvals/hooks";
 import { session } from "@/services/session";
 
-const ICONS: Record<NavItem["icon"], LucideIcon> = {
-  dashboard: LayoutDashboard, projects: FolderKanban, documents: FileText, departments: Network, users: Users,
-  approvals: Inbox, procurement: ChartColumn, requisitions: ClipboardList, orders: ShoppingCart,
-  products: Boxes, "cost-centres": Tags, suppliers: Truck, "approval-setup": Workflow,
-  roles: ShieldCheck, settings: Settings, companies: Building2,
-};
-
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
   return (
-    <div className="lg:pl-60">
-      <a href="#content" className="sr-only z-50 rounded-md bg-surface px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+    <div className="lg:pl-56">
+      <a href="#content" className="sr-only z-50 rounded-md bg-surface px-4 py-2 font-medium focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Skip to the content
       </a>
-      <aside className="fixed inset-y-0 left-0 hidden w-60 overflow-y-auto border-r border-line bg-surface px-3 py-4 lg:block">
-        <Logo className="mb-6 px-3 text-lg" />
-        <Navigation />
-      </aside>
+      <aside className="fixed inset-y-0 left-0 hidden w-56 bg-canvas lg:block"><Sidebar /></aside>
       <Dialog open={menuOpen} onClose={setMenuOpen} className="relative z-40 outline-none lg:hidden">
-        <DialogBackdrop className="fixed inset-0 bg-ink/45" />
-        <DialogPanel className="fixed inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto bg-surface px-3 py-4 shadow-xl">
-          <div className="mb-6 flex items-center justify-between px-3">
-            <Logo className="text-lg" />
-            <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)}
-              className="-m-2 rounded-md p-2 text-muted"><X className="size-5" aria-hidden /></button>
-          </div>
-          <Navigation onFollow={() => setMenuOpen(false)} />
+        <DialogBackdrop className="fixed inset-0 bg-ink/30" />
+        <DialogPanel className="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-canvas">
+          <button type="button" aria-label="Close menu" onClick={close}
+            className="absolute top-3 right-3 rounded-md p-2 text-muted"><X className="size-5" aria-hidden /></button>
+          <Sidebar onFollow={close} />
         </DialogPanel>
       </Dialog>
 
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-surface px-4 sm:px-6">
+      <header className="sticky top-0 z-20 flex h-14 items-center gap-2 bg-surface px-4 sm:px-6 lg:hidden">
         <button type="button" aria-label="Open menu" onClick={() => setMenuOpen(true)}
-          className="-ml-2 rounded-md p-2 lg:hidden"><MenuIcon className="size-5" aria-hidden /></button>
-        <div className="min-w-0 max-w-sm grow"><CompanySwitcher /></div>
-        <div className="ml-auto shrink-0"><AccountMenu /></div>
+          className="-ml-2 rounded-md p-2"><MenuIcon className="size-5" aria-hidden /></button>
+        <Logo />
       </header>
-      <main id="content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6 outline-none sm:px-6">
+      <main id="content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pt-4 pb-16 outline-none sm:px-6 lg:px-10 lg:pt-8">
         <Suspense fallback={<Loading />}>{children}</Suspense>
       </main>
     </div>
   );
 }
 
+function Sidebar({ onFollow }: { onFollow?: () => void }) {
+  return (
+    <div className="flex h-full flex-col px-3">
+      <Logo className="px-3 pt-5 pb-4" />
+      <div className="pb-4 text-sm"><CompanySwitcher onChosen={onFollow} /></div>
+      <Navigation onFollow={onFollow} />
+      <div className="py-3"><AccountMenu onFollow={onFollow} /></div>
+    </div>
+  );
+}
+
 function Navigation({ onFollow }: { onFollow?: () => void }) {
   const { access } = useCompanyState();
-  const pathname = usePathname();
   return (
-    <nav aria-label="Main">
+    <nav aria-label="Main" className="-mx-3 grow space-y-5 overflow-y-auto px-3 py-1">
       {visibleNavigation(access).map((group) => (
-        <div key={group.label ?? "main"} className="mb-5">
-          {group.label && <p className="mb-1 px-3 text-sm text-muted">{group.label}</p>}
-          <ul className="space-y-0.5">
-            {group.items.map((item) => {
-              const Icon = ICONS[item.icon];
-              const current = isCurrent(item.href, pathname);
-              return (
-                <li key={item.href}>
-                  <Link href={item.href} onClick={onFollow} aria-current={current ? "page" : undefined}
-                    className={cx("flex min-h-10 items-center gap-3 rounded-md px-3 font-medium",
-                      current ? "bg-brand-soft text-brand-dark" : "hover:bg-canvas")}>
-                    <Icon className={cx("size-4.5", current ? "text-brand" : "text-muted")} aria-hidden />
-                    {item.label}
-                    {item.icon === "approvals" && <InboxCount />}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <NavigationGroup key={group.label ?? "main"} group={group} onFollow={onFollow} />
       ))}
     </nav>
+  );
+}
+
+function NavigationGroup({ group, onFollow }: { group: NavGroup; onFollow?: () => void }) {
+  const pathname = usePathname();
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  // The group of the page on screen is open, until someone closes it.
+  const open = !group.folded
+    || (toggled ?? group.items.some((item) => isCurrent(item.href, pathname)));
+  return (
+    <div>
+      {group.folded ? (
+        <button type="button" aria-expanded={open} onClick={() => setToggled(!open)}
+          className="flex min-h-10 w-full items-center justify-between rounded-md px-3 text-sm text-muted hover:text-ink lg:min-h-8">
+          {group.label}
+          <ChevronDown aria-hidden className={cx("size-4 transition-transform", open && "rotate-180")} />
+        </button>
+      ) : group.label && <p className="mb-1 px-3 text-sm text-muted">{group.label}</p>}
+      {open && (
+        <ul>
+          {group.items.map((item) => {
+            const current = isCurrent(item.href, pathname);
+            return (
+              <li key={item.href}>
+                <Link href={item.href} onClick={onFollow} aria-current={current ? "page" : undefined}
+                  className={cx("flex min-h-10 items-center justify-between rounded-md px-3 lg:min-h-8",
+                    current ? "bg-ink/6 font-medium" : "hover:bg-ink/4")}>
+                  {item.label}
+                  {item.href === "/approvals" && <InboxCount />}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -102,40 +112,32 @@ function InboxCount() {
   const total = useInboxCount();
   if (!total) return null;
   return (
-    <span className="ml-auto rounded-full bg-brand px-2 text-xs leading-5 font-semibold text-white tabular-nums">
+    <span className="text-sm font-medium text-brand tabular-nums">
       {total}<span className="sr-only"> waiting</span>
     </span>
   );
 }
 
-function AccountMenu() {
+function AccountMenu({ onFollow }: { onFollow?: () => void }) {
   const me = useMe();
   const toast = useToast();
-  const item = "flex w-full items-center gap-2.5 rounded px-3 py-2 text-left data-focus:bg-brand-soft";
+  const item = "block w-full rounded px-3 py-2 text-left text-sm data-focus:bg-canvas";
   return (
     <Menu>
-      <MenuButton className="flex min-h-10 items-center gap-2 rounded-md px-2 font-medium hover:bg-canvas" aria-label={`Account: ${me.full_name}`}>
-        <UserRound className="size-5 text-muted" aria-hidden />
-        <span className="hidden max-w-40 truncate sm:block">{me.full_name}</span>
-        <ChevronDown className="size-4 text-muted" aria-hidden />
+      <MenuButton className="flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-3 text-left hover:bg-ink/4" aria-label={`Account: ${me.full_name}`}>
+        <span className="truncate">{me.full_name}</span>
+        <ChevronsUpDown className="size-4 shrink-0 text-muted" aria-hidden />
       </MenuButton>
-      <MenuItems anchor={{ to: "bottom end", gap: 6 }}
-        className="z-30 w-60 rounded-lg border border-line bg-surface p-1.5 shadow-lg outline-none">
-        <div className="border-b border-line px-3 pt-1 pb-2 text-sm">
-          <p className="font-semibold">{me.full_name}</p>
-          <p className="break-all text-muted">{me.email}</p>
-        </div>
+      <MenuItems anchor={{ to: "top start", gap: 4 }}
+        className="z-50 w-(--button-width) min-w-50 rounded-md border border-line bg-surface p-1 shadow-lg outline-none">
+        <p className="px-3 py-2 text-sm break-all text-muted">{me.email}</p>
         <MenuItem>
-          <Link href="/profile" className={cx(item, "mt-1.5")}>
-            <UserRound className="size-4 text-muted" aria-hidden /> Your profile
-          </Link>
+          <Link href="/profile" onClick={onFollow} className={item}>Your profile</Link>
         </MenuItem>
         <MenuItem>
           {/* If the server cannot be reached the cookie stays, so say so. */}
           <button type="button" className={item}
-            onClick={() => { session.signOut().catch(toast.failed); }}>
-            <LogOut className="size-4 text-muted" aria-hidden /> Sign out
-          </button>
+            onClick={() => { session.signOut().catch(toast.failed); }}>Sign out</button>
         </MenuItem>
       </MenuItems>
     </Menu>

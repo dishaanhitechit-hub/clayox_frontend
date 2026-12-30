@@ -82,7 +82,7 @@ function DocumentLink({ document }: { document: ApprovalDocument }) {
     <Link href={documentHref(document.doc_type, document.id)}
       // The page belongs to the document's company, so that one becomes the current one.
       onClick={() => { if (own && own.id !== company?.id) choose(own); }}
-      className="font-semibold break-words text-brand hover:underline">
+      className="font-medium break-words hover:underline">
       {document.doc_number}
     </Link>
   );

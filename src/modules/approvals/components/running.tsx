@@ -61,10 +61,10 @@ export function RunningApprovals() {
             header: "Document", cell: ({ document, ...row }) => (
               <>
                 {document.amount === null
-                  ? <span className="font-semibold">{document.doc_number}</span>
+                  ? <span className="font-medium">{document.doc_number}</span>
                   : (
                     <Link href={documentHref(document.doc_type, document.id)}
-                      className="font-semibold break-words text-brand hover:underline">
+                      className="font-medium break-words hover:underline">
                       {document.doc_number}
                     </Link>
                   )}
@@ -156,7 +156,7 @@ function RetryDialog({ instance, onClose }: { instance: Instance; onClose: () =>
         }}>
         {stillBlocked.length > 0 && (
           <Alert tone="warn">
-            <p className="font-semibold">Still blocked:</p>
+            <p className="font-medium">Still blocked:</p>
             {stillBlocked.map((text) => <p key={text}>{text}</p>)}
           </Alert>
         )}

@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { DataTable } from "@/components/data-table";
@@ -22,7 +21,7 @@ import { ProductTabs } from "./product-tabs";
 type Asking = { what: "add" } | { what: "view" | "edit" | "active"; product: Product } | null;
 
 export function ProductList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams();
   const query = useProducts(params.query);
   const setActive = useSetProductActive();
@@ -32,9 +31,9 @@ export function ProductList() {
 
   return (
     <>
-      <PageHeader title="Products" description={`What ${company.name} buys.`}
+      <PageHeader title="Products"
         actions={access.can("products.create") && (
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setAsking({ what: "add" })}>Add product</Button>
         )} />
       <ProductTabs />
@@ -49,7 +48,7 @@ export function ProductList() {
             header: "Product", cell: (row) => (
               <>
                 <button type="button" onClick={() => setAsking({ what: "view", product: row })}
-                  className="text-left font-semibold break-words text-brand hover:underline">
+                  className="text-left font-medium break-words hover:underline">
                   {row.name}
                 </button>
                 <span className="block text-sm text-muted">{row.code}</span>
@@ -68,7 +67,7 @@ export function ProductList() {
       {asking?.what === "edit" && <EditProductDialog product={asking.product} onClose={close} />}
       {asking?.what === "view" && (
         <Dialog wide title={asking.product.name} onClose={close}>
-          <div className="-mx-4 sm:-mx-5">
+          <div className="mb-5">
             <Details items={[
               ["Code", asking.product.code], ["Category", asking.product.category_name],
               ["Unit", asking.product.unit_code], ["GST", `${plain(asking.product.gst_rate)}%`],

@@ -41,7 +41,7 @@ export function Login() {
           autoComplete="current-password" />
       </Form>
       <p className="mt-4 text-center text-sm">
-        <Link href="/forgot-password" className="font-semibold text-brand hover:underline">
+        <Link href="/forgot-password" className="font-medium hover:underline">
           Forgot your password?
         </Link>
       </p>

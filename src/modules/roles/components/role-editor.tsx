@@ -7,8 +7,8 @@ import { useController, useForm } from "react-hook-form";
 
 import { TextField } from "@/components/form/fields";
 import { EditingVersion, Form } from "@/components/form/form";
-import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { PageHeader, Section } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
@@ -24,7 +24,7 @@ export function NewRole() {
   return (
     <>
       <PageHeader title="Add role" />
-      <Section><div className="p-4 sm:p-5"><RoleForm /></div></Section>
+      <Section><div><RoleForm /></div></Section>
     </>
   );
 }
@@ -46,9 +46,9 @@ export function RoleEditor({ roleId }: { roleId: string }) {
     <>
       <PageHeader title={role.name}
         description="A change counts at once for everyone who has this role."
-        actions={<Button onClick={() => setDeleting(true)}>Delete</Button>} />
+        actions={<MoreMenu items={[{ label: "Delete", onClick: () => setDeleting(true) }]} />} />
       <Section>
-        <div className="p-4 sm:p-5">
+        <div>
           <EditingVersion record={role} reload={reload}>
             {(version, onReload) => <RoleForm role={version} onReload={onReload} />}
           </EditingVersion>

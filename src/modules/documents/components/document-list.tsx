@@ -9,7 +9,6 @@ import {
 } from "@/components/filters";
 import { PageHeader } from "@/components/ui/section";
 import { EmptyState } from "@/components/ui/states";
-import { useCompany } from "@/contexts/company-context";
 import { useListParams } from "@/hooks/use-list-params";
 import type { DocumentFilter } from "@/modules/documents/api";
 import { useDocuments, useDocumentTypes } from "@/modules/documents/hooks";
@@ -22,7 +21,6 @@ const FILTERS = ["type", "state", "project", "mine"] as const;
 const STATUS_OPTIONS = ALL_STATUSES.map((value) => ({ value, label: statusWords(value) }));
 
 export function DocumentList() {
-  const { company } = useCompany();
   const params = useListParams(FILTERS);
   const { page, page_size, q } = params.query;
   const types = useDocumentTypes().data ?? [];
@@ -40,7 +38,7 @@ export function DocumentList() {
 
   return (
     <>
-      <PageHeader title="Documents" description={company.name} />
+      <PageHeader title="Documents" />
       <DataTable query={useDocuments(filter)} params={params} withStatus={false}
         filtered={Boolean(type || state || project || mine)}
         searchLabel="Search number or title" caption="Documents" rowKey={(row) => row.id}
@@ -61,7 +59,7 @@ export function DocumentList() {
           {
             header: "Document", cell: (row) => (
               <>
-                <Link href={documentHref(row.doc_type, row.id)} className="font-semibold break-words text-brand hover:underline">
+                <Link href={documentHref(row.doc_type, row.id)} className="font-medium break-words hover:underline">
                   {row.doc_number}
                 </Link>
                 <span className="block text-sm break-words text-muted">

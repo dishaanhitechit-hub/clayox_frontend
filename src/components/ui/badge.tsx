@@ -3,24 +3,26 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
 const TONES = {
-  ok: "bg-ok-soft text-ok",
-  off: "bg-canvas text-muted ring-1 ring-inset ring-line",
-  brand: "bg-brand-soft text-brand-dark",
-  warn: "bg-warn-soft text-warn",
-  danger: "bg-danger-soft text-danger",
+  ok: "bg-ok",
+  off: "bg-field",
+  brand: "bg-brand",
+  warn: "bg-warn",
+  danger: "bg-danger",
 };
 
+/** The words carry the meaning. The dot only helps to find them. */
 export function Badge({ tone = "off", children }: {
   tone?: keyof typeof TONES; children: ReactNode;
 }) {
   return (
-    <span className={cx(
-      "inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold whitespace-nowrap",
-      TONES[tone],
-    )}>{children}</span>
+    <span className="inline-flex items-center gap-1.5 align-middle text-sm font-normal whitespace-nowrap">
+      <span className={cx("size-1.5 rounded-full", TONES[tone])} aria-hidden />
+      {children}
+    </span>
   );
 }
 
+/** Active is the normal case, so only inactive stands out. */
 export function StatusBadge({ active }: { active: boolean }) {
-  return active ? <Badge tone="ok">Active</Badge> : <Badge>Inactive</Badge>;
+  return active ? <span className="text-sm text-muted">Active</span> : <Badge tone="warn">Inactive</Badge>;
 }

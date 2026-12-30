@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -17,16 +16,16 @@ import { formatDay } from "@/utils/format";
 import { CreateProjectDialog } from "./project-form";
 
 export function ProjectList() {
-  const { company, access } = useCompany();
+  const { access } = useCompany();
   const params = useListParams();
   const query = useProjects(params.query);
   const [adding, setAdding] = useState(false);
 
   return (
     <>
-      <PageHeader title="Projects" description={company.name}
+      <PageHeader title="Projects"
         actions={access.isSuperAdmin && (
-          <Button look="primary" icon={<Plus className="size-4" aria-hidden />}
+          <Button look="primary"
             onClick={() => setAdding(true)}>Add project</Button>
         )} />
       <DataTable query={query} params={params} searchLabel="Search name or code"
@@ -42,7 +41,7 @@ export function ProjectList() {
           {
             header: "Project", cell: (row) => (
               <>
-                <Link href={`/projects/${row.id}`} className="font-semibold text-brand hover:underline">
+                <Link href={`/projects/${row.id}`} className="font-medium hover:underline">
                   {row.name}
                 </Link>
                 <span className="block text-sm text-muted">{row.code}</span>
