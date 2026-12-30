@@ -2,37 +2,38 @@
 @import "@fontsource-variable/public-sans/wght.css";
 
 @theme {
-  --radius-md: 0.1875rem;
-  --radius-lg: 0.1875rem;
-  --radius-xl: 0.25rem;
+  --radius-md: 0.125rem;
+  --radius-lg: 0.125rem;
+  --radius-xl: 0.125rem;
 
   --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Page behind the panels, title bars and table heads, and the menu. */
-  --color-page: #d9e0e6;
-  --color-band: #c5d1dc;
-  --color-menu: #20364b;
-  --color-canvas: #e7ecf0;
-  --color-surface: #f3f6f8;
-  --color-input: #ffffff;
-  --color-ink: #1b2733;
-  --color-muted: #465360;
-  --color-line: #c3cdd6;
-  --color-field: #7b8996;
-  --color-brand: #1f5082;
-  --color-brand-dark: #173d64;
-  --color-brand-soft: #d6e3ef;
-  --color-danger: #b42318;
-  --color-danger-soft: #fdecea;
-  --color-warn: #8a5300;
-  --color-warn-soft: #fdf3dc;
-  --color-ok: #1b6b3a;
-  --color-ok-soft: #e5f4ea;
+  --color-page: #c6c3b9;
+  --color-band: #2f4a68;
+  --color-head: #b9b4a7;
+  --color-menu: #22374d;
+  --color-canvas: #cfcbc0;
+  --color-surface: #dbd8ce;
+  --color-input: #f1eddf;
+  --color-ink: #1b1b19;
+  --color-muted: #48453d;
+  --color-line: #a9a497;
+  --color-field: #6f6a5e;
+  --color-brand: #1f4468;
+  --color-brand-dark: #152f49;
+  --color-brand-soft: #c3ced6;
+  --color-danger: #961b12;
+  --color-danger-soft: #e6c8c1;
+  --color-warn: #6f4200;
+  --color-warn-soft: #e6d6a4;
+  --color-ok: #1b5e33;
+  --color-ok-soft: #c9dcc9;
 }
 
 @layer base {
   html { background: var(--color-page); color: var(--color-ink); }
-  body { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
+  body { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.5; }
   button:not(:disabled), [role="option"], summary { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 }

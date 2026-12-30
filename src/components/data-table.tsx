@@ -30,7 +30,7 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
       <table className="w-full text-left">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-line bg-line/60 text-sm">
+          <tr className="border-b border-line bg-head text-sm">
             {columns.map((column) => (
               <th key={column.header} scope="col" className={cx("py-1.5 font-semibold", look(column))}>
                 {column.header}

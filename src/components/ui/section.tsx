@@ -28,7 +28,7 @@ export function Section({ title, description, actions, children }: {
   return (
     <section className="mb-5 rounded-md border border-line bg-surface">
       {title && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-band px-4 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-band px-4 py-2 text-white [--color-muted:#d3dae2]">
           <div>
             <h2 className="font-semibold">{title}</h2>
             {description && <div className="text-sm text-muted">{description}</div>}
@@ -48,7 +48,7 @@ export function FoldedSection({ title, children }: { title: string; children: Re
     <section className="mb-2 rounded-md border border-line bg-surface">
       <h2>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
-          className="flex w-full items-center justify-between bg-band px-4 py-2 text-left font-semibold">
+          className="flex w-full items-center justify-between bg-band px-4 py-2 text-white [--color-muted:#d3dae2] text-left font-semibold">
           {title}
           <ChevronDown aria-hidden
             className={cx("size-4 text-muted transition-transform", open && "rotate-180")} />

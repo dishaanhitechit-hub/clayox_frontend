@@ -8,7 +8,7 @@ export function AuthCard({ title, children }: { title: string; children: ReactNo
       <div className="w-full max-w-sm">
         <Logo className="mb-5" />
         <div className="rounded-md border border-line bg-surface">
-          <h1 className="border-b border-line bg-band px-5 py-2.5 text-lg font-semibold">{title}</h1>
+          <h1 className="border-b border-line bg-band text-white px-5 py-2.5 text-lg font-semibold">{title}</h1>
           <div className="p-5">{children}</div>
         </div>
       </div>

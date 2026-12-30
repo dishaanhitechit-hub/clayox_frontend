@@ -37,7 +37,7 @@ export function CompanySwitcher({ onChosen }: { onChosen?: () => void }) {
     return <p className="truncate px-3 text-muted">{company?.name ?? "No company"}</p>;
   }
   return (
-    <div className="[--color-muted:#465360]">
+    <div className="[--color-muted:#48453d]">
     <Combobox label="Company" placeholder="Choose a company…"
       source={["switcher", me.companies.map((item) => item.id).join()]} load={load}
       value={company && toOption(company)}
