@@ -7,7 +7,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { ErrorState, Loading } from "@/components/ui/states";
 import { useDebounced } from "@/hooks/use-debounced";
-import type { StatusFilter, useListParams } from "@/hooks/use-list-params";
+import type { StatusFilter } from "@/hooks/use-list-params";
 import { cx } from "@/lib/cx";
 import type { Page } from "@/types/common";
 
@@ -53,21 +53,30 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
   );
 }
 
-type ListParams = ReturnType<typeof useListParams>;
+interface ListParams {
+  page: number;
+  q: string;
+  status: StatusFilter;
+  change: (next: { page?: number; q?: string; status?: StatusFilter }) => void;
+}
 
 /** A searchable list with server-side paging, and its loading, empty and error states. */
-export function DataTable<T>({ query, params, searchLabel, withStatus = true, empty, ...table }: {
+export function DataTable<T>({ query, params, searchLabel, withStatus = true, filters, filtered = false, empty,
+  ...table }: {
   query: UseQueryResult<Page<T>>;
   params: ListParams;
   searchLabel: string;
   withStatus?: boolean;
+  /** The list's own filters, and whether any of them is in use. */
+  filters?: ReactNode;
+  filtered?: boolean;
   empty: ReactNode;
   caption: string;
   columns: Column<T>[];
   rowKey: (row: T) => string;
 }) {
   const { data } = query;
-  const filtered = params.q !== "" || params.status !== "all";
+  const narrowed = filtered || params.q !== "" || params.status !== "all";
   const lastPage = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   // For example after the only row of the last page was deleted.
@@ -88,11 +97,12 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, em
             <option value="inactive">Inactive</option>
           </select>
         )}
+        {filters}
       </div>
       {!data && query.isPending && <Loading />}
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && data.rows.length === 0 && (
-        filtered
+        narrowed
           ? <p className="px-4 py-12 text-center text-muted">Nothing matches this search.</p>
           : empty
       )}
@@ -103,16 +113,16 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, em
         </div>
       )}
       {data && data.total > 0 && (
-        <Pager page={data.page} lastPage={lastPage} total={data.total} pageSize={data.pageSize}
-          onPage={(page) => change({ page })} />
+        <Pager {...data} onPage={(page) => change({ page })} />
       )}
     </section>
   );
 }
 
-function Pager({ page, lastPage, total, pageSize, onPage }: {
-  page: number; lastPage: number; total: number; pageSize: number; onPage: (page: number) => void;
+export function Pager({ page, total, pageSize, onPage }: {
+  page: number; total: number; pageSize: number; onPage: (page: number) => void;
 }) {
+  const lastPage = Math.max(1, Math.ceil(total / pageSize));
   const first = (page - 1) * pageSize + 1;
   return (
     <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t border-line px-4 py-2.5 text-sm text-muted sm:px-5">

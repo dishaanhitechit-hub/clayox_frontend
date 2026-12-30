@@ -61,6 +61,8 @@ This copies `../clayox_backend/docs/openapi.json` to `contracts/` and makes the 
 
 ## Production
 
+- Uploads may be 25 MB (`proxyClientMaxBodySize` in `next.config.ts`). Keep it above the backend's
+  `MAX_UPLOAD_MB`, or larger files hang instead of being refused.
 - `API_URL` is read when you run `npm run build`, not when the app starts.
 - Use HTTPS. Browsers offer the lock between tabs only on HTTPS and localhost.
 - Put a reverse proxy in front that **sets** `X-Forwarded-For` to the visitor's address and does

@@ -6,6 +6,7 @@ const TONES = {
   ok: "bg-ok-soft text-ok",
   off: "bg-canvas text-muted ring-1 ring-inset ring-line",
   brand: "bg-brand-soft text-brand-dark",
+  warn: "bg-warn-soft text-warn",
   danger: "bg-danger-soft text-danger",
 };
 

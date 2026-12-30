@@ -85,6 +85,406 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    doc_type?: string | null;
+                    status?: string | null;
+                    project_id?: string | null;
+                    mine?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DocumentOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DocumentDetailResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        /** The timeline, oldest first. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    event_type?: string | null;
+                    user_id?: string | null;
+                };
+                header?: never;
+                path: {
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TimelineEntryPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        /** The same history with every technical detail. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    event_type?: string | null;
+                    user_id?: string | null;
+                };
+                header?: never;
+                path: {
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EventOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        /** Newest first. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                };
+                header?: never;
+                path: {
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RevisionOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}/revisions/{revision_no}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+                revision_no: number;
+            };
+            cookie?: never;
+        };
+        /** The full content at that time, and what changed from the one before. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    document_id: string;
+                    revision_no: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RevisionDetailResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttachmentOutputListResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        /** Send the file as multipart/form-data in the field 'file'. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    document_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": components["schemas"]["AttachmentInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttachmentOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{document_id}/attachments/{attachment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+                attachment_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    document_id: string;
+                    attachment_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    document_id: string;
+                    attachment_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DoneResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/login": {
         parameters: {
             query?: never;
@@ -2056,6 +2456,177 @@ export interface components {
         HealthSchemaResponse: {
             data: components["schemas"]["Health"];
         };
+        DocumentProject: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+        };
+        Person: {
+            /** Format: uuid */
+            id?: string;
+            full_name?: string;
+        };
+        DocumentOutput: {
+            /** Format: uuid */
+            id?: string;
+            doc_type?: string;
+            readonly doc_type_label?: string;
+            doc_number?: string;
+            title?: string;
+            module?: string;
+            project?: components["schemas"]["DocumentProject"];
+            /** Format: uuid */
+            department_id?: string;
+            status?: string;
+            current_revision?: number;
+            amount?: number;
+            currency?: string;
+            created_by?: components["schemas"]["Person"];
+            /** Format: date-time */
+            created_at?: string;
+            /** Format: date-time */
+            updated_at?: string;
+            row_version?: number;
+        };
+        PageMeta: {
+            page?: number;
+            page_size?: number;
+            total?: number;
+        };
+        DocumentOutputPageResponse: {
+            data: components["schemas"]["DocumentOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        DocumentDetail: {
+            /** Format: uuid */
+            id?: string;
+            doc_type?: string;
+            readonly doc_type_label?: string;
+            doc_number?: string;
+            title?: string;
+            module?: string;
+            project?: components["schemas"]["DocumentProject"];
+            /** Format: uuid */
+            department_id?: string;
+            status?: string;
+            current_revision?: number;
+            amount?: number;
+            currency?: string;
+            created_by?: components["schemas"]["Person"];
+            /** Format: date-time */
+            created_at?: string;
+            /** Format: date-time */
+            updated_at?: string;
+            row_version?: number;
+            /** @description Show exactly these buttons */
+            readonly available_actions?: string[];
+        };
+        DocumentDetailResponse: {
+            data: components["schemas"]["DocumentDetail"];
+        };
+        TimelineEntry: {
+            id?: number;
+            /** Format: date-time */
+            occurred_at?: string;
+            event_type?: string;
+            readonly label?: string;
+            actor?: (Record<string, never> | null) | components["schemas"]["Person"];
+            revision_no?: number;
+            remarks?: string;
+            details?: {
+                [key: string]: unknown;
+            };
+        };
+        TimelineEntryPageResponse: {
+            data: components["schemas"]["TimelineEntry"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        EventOutput: {
+            id?: number;
+            /** Format: date-time */
+            occurred_at?: string;
+            event_type?: string;
+            readonly label?: string;
+            actor?: (Record<string, never> | null) | components["schemas"]["Person"];
+            revision_no?: number;
+            remarks?: string;
+            details?: {
+                [key: string]: unknown;
+            };
+            /** Format: uuid */
+            document_id?: string;
+            doc_type?: string;
+            /** Format: uuid */
+            company_id?: string;
+            /** Format: uuid */
+            project_id?: string;
+            previous_status?: string;
+            new_status?: string;
+            /** Format: uuid */
+            correlation_id?: string;
+        };
+        EventOutputPageResponse: {
+            data: components["schemas"]["EventOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        RevisionOutput: {
+            revision_no?: number;
+            /** Format: date-time */
+            created_at?: string;
+            created_by?: components["schemas"]["Person"];
+            readonly change_count?: number;
+        };
+        RevisionOutputPageResponse: {
+            data: components["schemas"]["RevisionOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        ChangeOutput: {
+            path?: string;
+            before?: unknown;
+            after?: unknown;
+        };
+        RevisionDetail: {
+            revision_no?: number;
+            /** Format: date-time */
+            created_at?: string;
+            created_by?: components["schemas"]["Person"];
+            readonly change_count?: number;
+            snapshot?: {
+                [key: string]: unknown;
+            };
+            changes?: components["schemas"]["ChangeOutput"][];
+        };
+        RevisionDetailResponse: {
+            data: components["schemas"]["RevisionDetail"];
+        };
+        AttachmentOutput: {
+            /** Format: uuid */
+            id?: string;
+            file_name?: string;
+            content_type?: string;
+            size?: number;
+            revision_no?: number;
+            uploaded_by?: components["schemas"]["Person"];
+            /** Format: date-time */
+            created_at?: string;
+        };
+        AttachmentOutputListResponse: {
+            data: components["schemas"]["AttachmentOutput"][];
+        };
+        AttachmentInput: {
+            /** Format: binary */
+            file: string;
+        };
+        AttachmentOutputResponse: {
+            data: components["schemas"]["AttachmentOutput"];
+        };
+        Done: {
+            ok?: boolean;
+        };
+        DoneResponse: {
+            data: components["schemas"]["Done"];
+        };
         LoginInput: {
             /** Format: email */
             email: string;
@@ -2082,12 +2653,6 @@ export interface components {
              * @default null
              */
             refresh_token?: string | null;
-        };
-        Done: {
-            ok?: boolean;
-        };
-        DoneResponse: {
-            data: components["schemas"]["Done"];
         };
         ForgotPasswordInput: {
             /** Format: email */
@@ -2159,11 +2724,6 @@ export interface components {
             /** Format: date-time */
             created_at?: string;
             row_version?: number;
-        };
-        PageMeta: {
-            page?: number;
-            page_size?: number;
-            total?: number;
         };
         UserOutputPageResponse: {
             data: components["schemas"]["UserOutput"][];
@@ -2317,6 +2877,8 @@ export interface components {
             currency: string;
             timezone: string;
             financial_year_start_month: number;
+            /** @description Must contain {TYPE}, {PROJECT}, {FY} and {SEQ}, with separators */
+            document_number_format?: string;
             row_version: number;
         };
         CompanySettingsResponse: {

@@ -35,6 +35,7 @@ export async function errorFromResponse(response: Response): Promise<ApiError> {
   const code = typeof error.code === "string" ? error.code : "HTTP_ERROR";
   const message = response.status === 429
     ? tooManyRequests(response.headers.get("Retry-After"))
+    : response.status === 413 ? "This file is too large."
     : typeof error.message === "string" ? error.message : "Something went wrong.";
   const id = typeof error.correlation_id === "string" ? error.correlation_id : null;
   return new ApiError(response.status, code, message, flattenFields(error.fields), id);

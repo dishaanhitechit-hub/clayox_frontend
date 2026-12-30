@@ -3,7 +3,7 @@ import type { Access, Need } from "@/lib/access";
 export interface NavItem {
   href: string;
   label: string;
-  icon: "dashboard" | "projects" | "departments" | "users" | "roles" | "settings" | "companies";
+  icon: "dashboard" | "projects" | "documents" | "departments" | "users" | "roles" | "settings" | "companies";
   /** Any one of these is enough. */
   needs: Need[];
 }
@@ -19,6 +19,8 @@ const GROUPS: NavGroup[] = [
     items: [
       { href: "/", label: "Dashboard", icon: "dashboard", needs: [] },
       { href: "/projects", label: "Projects", icon: "projects", needs: ["member"] },
+      // The API lists only documents this person may view, in any project.
+      { href: "/documents", label: "Documents", icon: "documents", needs: ["member"] },
     ],
   },
   {

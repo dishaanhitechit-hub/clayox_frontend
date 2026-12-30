@@ -1,15 +1,22 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import type { ListQuery } from "@/types/common";
 
 export type StatusFilter = "active" | "inactive" | "all";
 export const PAGE_SIZE = 25;
 
-/** Page, search and status live in the address, so Back and reload keep them. */
-export function useListParams() {
+interface Change { page?: number; q?: string; status?: StatusFilter }
+
+const NONE = [] as const;
+
+/**
+ * Page, search and filters live in the address, so Back and reload keep them.
+ * filters: names of a list's own filters. Give a constant, not a new array.
+ */
+export function useListParams<Filter extends string = never>(filters: readonly Filter[] = NONE) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -19,18 +26,23 @@ export function useListParams() {
   const given = params.get("status");
   const status: StatusFilter = given === "active" || given === "inactive" ? given : "all";
 
-  const change = useCallback((next: { page?: number; q?: string; status?: StatusFilter }) => {
-    const updated = new URLSearchParams(params);
+  // The address follows a moment later, so quick changes build on each other here.
+  const latest = useRef(new URLSearchParams(params));
+  useEffect(() => { latest.current = new URLSearchParams(params); }, [params]);
+
+  const change = useCallback((next: Change & Partial<Record<Filter, string>>) => {
+    const updated = new URLSearchParams(latest.current);
     // A new search or filter starts at its first page.
     if (next.page === undefined) updated.delete("page");
-    for (const [name, value] of Object.entries(next)) {
+    for (const [name, value] of Object.entries<string | number | undefined>(next)) {
       const usual = name === "page" ? value === 1 : value === "" || value === "all";
       if (usual) updated.delete(name);
       else updated.set(name, String(value));
     }
+    latest.current = updated;
     const text = updated.toString();
     router.replace(text ? `${pathname}?${text}` : pathname, { scroll: false });
-  }, [params, pathname, router]);
+  }, [pathname, router]);
 
   const query = useMemo<ListQuery>(() => ({
     page,
@@ -39,5 +51,9 @@ export function useListParams() {
     ...(status !== "all" && { is_active: status === "active" }),
   }), [page, q, status]);
 
-  return { page, q, status, query, change };
+  const extra = useMemo(
+    () => Object.fromEntries(filters.map((name) => [name, params.get(name) ?? ""])) as
+      Record<Filter, string>, [filters, params],
+  );
+  return { page, q, status, extra, query, change };
 }

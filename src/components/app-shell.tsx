@@ -4,7 +4,7 @@ import {
   Dialog, DialogBackdrop, DialogPanel, Menu, MenuButton, MenuItem, MenuItems,
 } from "@headlessui/react";
 import {
-  Building2, ChevronDown, FolderKanban, LayoutDashboard, LogOut, Menu as MenuIcon, Network,
+  Building2, ChevronDown, FileText, FolderKanban, LayoutDashboard, LogOut, Menu as MenuIcon, Network,
   Settings, ShieldCheck, UserRound, Users, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -22,7 +22,7 @@ import { isCurrent, visibleNavigation, type NavItem } from "@/lib/navigation";
 import { session } from "@/services/session";
 
 const ICONS: Record<NavItem["icon"], LucideIcon> = {
-  dashboard: LayoutDashboard, projects: FolderKanban, departments: Network, users: Users,
+  dashboard: LayoutDashboard, projects: FolderKanban, documents: FileText, departments: Network, users: Users,
   roles: ShieldCheck, settings: Settings, companies: Building2,
 };
 

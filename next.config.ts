@@ -13,6 +13,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Next.js cuts longer uploads short, and the request then never ends. Keep this
+  // above the backend's MAX_UPLOAD_MB (20), so that the API is the one to refuse.
+  experimental: { proxyClientMaxBodySize: "25mb" },
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },

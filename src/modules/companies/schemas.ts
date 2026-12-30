@@ -25,4 +25,5 @@ export const settingsSchema = z.object({
   currency: requiredChoice,
   timezone: requiredChoice,
   financial_year_start_month: z.string().transform(Number),
+  document_number_format: requiredText(100),
 });

@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 
-import { ComboboxField, SelectField } from "@/components/form/fields";
+import { ComboboxField, SelectField, TextField } from "@/components/form/fields";
 import { EditingVersion, Form } from "@/components/form/form";
 import { PageHeader, Section } from "@/components/ui/section";
 import { ErrorState, Loading } from "@/components/ui/states";
@@ -80,6 +80,7 @@ function SettingsForm({ settings, onReload, onSaved }: {
     defaultValues: {
       currency: settings.currency, timezone: settings.timezone,
       financial_year_start_month: String(settings.financial_year_start_month),
+      document_number_format: settings.document_number_format,
     },
   });
   return (
@@ -96,6 +97,11 @@ function SettingsForm({ settings, onReload, onSaved }: {
       <SelectField control={form.control} name="financial_year_start_month"
         label="Financial year starts in" options={MONTHS}
         hint="Document numbers start again at 1 in this month." />
+      <TextField control={form.control} name="document_number_format" label="Document number format"
+        maxLength={100}
+        hint={"Use {TYPE}, {PROJECT}, {FY} and {SEQ} once each, with / or - between them. "
+          + "{TYPE}/{PROJECT}/{FY}/{SEQ} gives REQ/KOL01/26-27/0001. "
+          + "Numbers already given do not change."} />
     </Form>
   );
 }

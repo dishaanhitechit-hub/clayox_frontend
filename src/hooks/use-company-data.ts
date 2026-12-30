@@ -7,7 +7,8 @@ import {
 import { useCompany } from "@/contexts/company-context";
 
 /** Modules whose data can change together. */
-export type Area = "projects" | "departments" | "users" | "roles" | "settings";
+export type Area = "projects" | "departments" | "users" | "roles" | "settings"
+  | "documents";
 
 /** The company is part of every key, so companies never share cached data. */
 export const areaKey = (companyId: string, area: Area, ...rest: unknown[]): QueryKey =>

@@ -28,7 +28,8 @@ export function useReloadProject(projectId: string) {
 export const useCreateProject = () => useCompanyMutation(api.createProject, ["projects"]);
 
 export const useUpdateProject = (projectId: string) => useCompanyMutation(
-  (id, body: Schemas["ProjectUpdate"]) => api.updateProject(id, projectId, body), ["projects"],
+  (id, body: Schemas["ProjectUpdate"]) => api.updateProject(id, projectId, body),
+  ["projects", "documents"],
 );
 
 export const useSetProjectActive = (projectId: string) => useCompanyMutation(
