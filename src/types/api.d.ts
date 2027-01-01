@@ -5422,6 +5422,2370 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    is_active?: boolean | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomerOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CustomerCreate"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomerOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/customers/{customer_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    customer_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomerOutputResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    customer_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CustomerUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomerOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/customers/{customer_id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    customer_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomerOutputResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/customers/{customer_id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** It can no longer be chosen. Existing dispatches keep it. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    customer_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomerOutputResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/transport/vehicles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    is_active?: boolean | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VehicleOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["VehicleInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VehicleOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/transport/vehicles/{vehicle_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vehicle_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    vehicle_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["VehicleUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VehicleOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/transport/drivers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    is_active?: boolean | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DriverOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DriverInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DriverOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/transport/drivers/{driver_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                driver_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    driver_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DriverUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DriverOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/transport/transporters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    is_active?: boolean | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TransporterOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TransporterInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TransporterOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/transport/transporters/{transporter_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transporter_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    transporter_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TransporterUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TransporterOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    is_active?: boolean | null;
+                    project_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LocationOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LocationCreate"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LocationOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock/locations/{location_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                location_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    location_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LocationUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LocationOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock/balances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    project_id?: string | null;
+                    location_id?: string | null;
+                    product_id?: string | null;
+                    q?: string | null;
+                    include_empty?: boolean;
+                    page?: number;
+                    page_size?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BalanceOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock/balances/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same list as a CSV file for Excel. */
+        get: {
+            parameters: {
+                query?: {
+                    project_id?: string | null;
+                    location_id?: string | null;
+                    product_id?: string | null;
+                    q?: string | null;
+                    include_empty?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/csv": string;
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Newest first. */
+        get: {
+            parameters: {
+                query?: {
+                    project_id?: string | null;
+                    location_id?: string | null;
+                    product_id?: string | null;
+                    q?: string | null;
+                    date_from?: string | null;
+                    date_to?: string | null;
+                    page?: number;
+                    page_size?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MovementOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock/movements/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same list as a CSV file for Excel. */
+        get: {
+            parameters: {
+                query?: {
+                    project_id?: string | null;
+                    location_id?: string | null;
+                    product_id?: string | null;
+                    q?: string | null;
+                    date_from?: string | null;
+                    date_to?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/csv": string;
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock-adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    status?: string | null;
+                    project_id?: string | null;
+                    location_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        /**
+         * Saves a draft. Send an Idempotency-Key header, so that a retry creates
+         *     nothing new.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AdjustmentFields"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock-adjustments/{voucher_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                voucher_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AdjustmentUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock-adjustments/{voucher_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                voucher_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Changes the stock. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SubmitInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stock-adjustments/{voucher_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                voucher_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** After confirming, this also undoes the change in stock. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CancelInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goods-issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    status?: string | null;
+                    project_id?: string | null;
+                    location_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        /**
+         * Saves a draft. Send an Idempotency-Key header, so that a retry creates
+         *     nothing new.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IssueFields"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goods-issues/{voucher_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                voucher_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IssueUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goods-issues/{voucher_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                voucher_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Changes the stock. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SubmitInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goods-issues/{voucher_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                voucher_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** After confirming, this also undoes the change in stock. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    voucher_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CancelInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VoucherDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gate-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    status?: string | null;
+                    project_id?: string | null;
+                    vehicle_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GateOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GateCreate"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GateDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gate-entries/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entry_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GateDetailResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        /** While the truck is inside, e.g. to add its weights. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entry_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GateUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GateDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gate-entries/{entry_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The truck leaves. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entry_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SubmitInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GateDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gate-entries/{entry_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    entry_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CancelInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GateDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string | null;
+                    status?: string | null;
+                    kind?: "CUSTOMER" | "TRANSFER" | "INBOUND" | null;
+                    project_id?: string | null;
+                    vehicle_id?: string | null;
+                    customer_id?: string | null;
+                    product_id?: string | null;
+                    /** @description Day it was sent */
+                    date_from?: string | null;
+                    date_to?: string | null;
+                    page?: number;
+                    page_size?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        /** Saves a draft. Send an Idempotency-Key header, so that a retry creates nothing new. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DispatchCreate"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Active customers to choose from. Needs no right to the customer list itself. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomerChoicePageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Issued orders with goods still to come, for an INBOUND dispatch. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    project_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReceivableOrderPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trips and kilograms by truck, product, day or destination. At most 1000 rows. */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string | null;
+                    status?: string | null;
+                    kind?: "CUSTOMER" | "TRANSFER" | "INBOUND" | null;
+                    project_id?: string | null;
+                    vehicle_id?: string | null;
+                    customer_id?: string | null;
+                    product_id?: string | null;
+                    /** @description Day it was sent */
+                    date_from?: string | null;
+                    date_to?: string | null;
+                    group_by?: "vehicle" | "product" | "date" | "destination";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReportOutputResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every line of every truck that left, as a CSV file for Excel. */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string | null;
+                    status?: string | null;
+                    kind?: "CUSTOMER" | "TRANSFER" | "INBOUND" | null;
+                    project_id?: string | null;
+                    vehicle_id?: string | null;
+                    customer_id?: string | null;
+                    product_id?: string | null;
+                    /** @description Day it was sent */
+                    date_from?: string | null;
+                    date_to?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/csv": string;
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/{dispatch_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispatch_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    dispatch_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchDetailResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    dispatch_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DispatchUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/{dispatch_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispatch_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The truck leaves. Takes the goods out of stock. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    dispatch_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SubmitInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/{dispatch_id}/deliver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispatch_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Only for customers. Our own stores write a goods receipt note. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    dispatch_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DeliverInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dispatches/{dispatch_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispatch_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Puts the goods back into stock, if the truck had left. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    dispatch_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CancelInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    status?: string | null;
+                    project_id?: string | null;
+                    location_id?: string | null;
+                    purchase_order_id?: string | null;
+                    dispatch_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GrnOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        /** Saves a draft. Send an Idempotency-Key header, so that a retry creates nothing new. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GrnCreate"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GrnDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grns/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Issued orders with goods still to come. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    project_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReceivableOrderPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grns/incoming": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trucks on their way to a store where this user may write receipts. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    project_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DispatchDetailPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grns/gate-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trucks that came in, to choose the one the goods were on. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    page_size?: number;
+                    q?: string | null;
+                    status?: string | null;
+                    project_id?: string | null;
+                    vehicle_id?: string | null;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GateOutputPageResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grns/{grn_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grn_id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    grn_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GrnDetailResponse"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    grn_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GrnUpdate"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GrnDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grns/{grn_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grn_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takes the accepted goods into stock. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    grn_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SubmitInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GrnDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grns/{grn_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grn_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takes the goods out of stock again. Refused once they were used. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    grn_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CancelInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GrnDetailResponse"];
+                    };
+                };
+                422: components["responses"]["UNPROCESSABLE_CONTENT"];
+                default: components["responses"]["DEFAULT_ERROR"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -5505,6 +7869,7 @@ export interface components {
             code?: string;
             label?: string;
             module?: string;
+            needs_approval?: boolean;
         };
         DocumentTypeOutputListResponse: {
             data: components["schemas"]["DocumentTypeOutput"][];
@@ -7078,6 +9443,8 @@ export interface components {
             requisition_id?: string;
             requisition_number?: string;
             issued_quantity?: string;
+            /** @description Accepted on goods receipt notes */
+            received_quantity?: string;
             /** @description The most this line can be: approved, less what other orders hold */
             available_quantity?: string;
             unit_price?: string;
@@ -7208,6 +9575,992 @@ export interface components {
         };
         TracedRequisitionListResponse: {
             data: components["schemas"]["TracedRequisition"][];
+        };
+        CustomerOutput: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+            address?: string;
+            gstin?: string;
+            state_code?: string;
+            contact_person?: string;
+            email?: string;
+            phone?: string;
+            is_active?: boolean;
+            /** Format: date-time */
+            created_at?: string;
+            row_version?: number;
+        };
+        CustomerOutputPageResponse: {
+            data: components["schemas"]["CustomerOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        CustomerCreate: {
+            name: string;
+            /** @default null */
+            gstin?: string | null;
+            /**
+             * @description Taken from the GSTIN when there is one
+             * @default null
+             */
+            state_code?: string | null;
+            /** @default null */
+            address?: string | null;
+            /** @default null */
+            contact_person?: string | null;
+            /**
+             * Format: email
+             * @default null
+             */
+            email?: string | null;
+            /** @default null */
+            phone?: string | null;
+            code: string;
+        };
+        CustomerOutputResponse: {
+            data: components["schemas"]["CustomerOutput"];
+        };
+        CustomerUpdate: {
+            name: string;
+            /** @default null */
+            gstin?: string | null;
+            /**
+             * @description Taken from the GSTIN when there is one
+             * @default null
+             */
+            state_code?: string | null;
+            /** @default null */
+            address?: string | null;
+            /** @default null */
+            contact_person?: string | null;
+            /**
+             * Format: email
+             * @default null
+             */
+            email?: string | null;
+            /** @default null */
+            phone?: string | null;
+            row_version: number;
+        };
+        TransporterRef: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
+        VehicleOutput: {
+            /** Format: uuid */
+            id?: string;
+            number?: string;
+            kind?: string;
+            transporter?: (Record<string, never> | null) | components["schemas"]["TransporterRef"];
+            capacity_kg?: string;
+            tare_kg?: string;
+            is_active?: boolean;
+            row_version?: number;
+        };
+        VehicleOutputPageResponse: {
+            data: components["schemas"]["VehicleOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        VehicleInput: {
+            number: string;
+            /** @default null */
+            kind?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            transporter_id?: string | null;
+            /** @default null */
+            capacity_kg?: string | null;
+            /**
+             * @description Weight of the empty truck
+             * @default null
+             */
+            tare_kg?: string | null;
+            /** @default true */
+            is_active?: boolean;
+        };
+        VehicleOutputResponse: {
+            data: components["schemas"]["VehicleOutput"];
+        };
+        VehicleUpdate: {
+            row_version: number;
+            number: string;
+            /** @default null */
+            kind?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            transporter_id?: string | null;
+            /** @default null */
+            capacity_kg?: string | null;
+            /**
+             * @description Weight of the empty truck
+             * @default null
+             */
+            tare_kg?: string | null;
+            /** @default true */
+            is_active?: boolean;
+        };
+        DriverOutput: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            readonly phone?: string;
+            readonly licence_no?: string;
+            is_active?: boolean;
+            row_version?: number;
+        };
+        DriverOutputPageResponse: {
+            data: components["schemas"]["DriverOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        DriverInput: {
+            name: string;
+            /** @default null */
+            phone?: string | null;
+            /** @default null */
+            licence_no?: string | null;
+            /** @default true */
+            is_active?: boolean;
+        };
+        DriverOutputResponse: {
+            data: components["schemas"]["DriverOutput"];
+        };
+        DriverUpdate: {
+            row_version: number;
+            name: string;
+            /** @default null */
+            phone?: string | null;
+            /** @default null */
+            licence_no?: string | null;
+            /** @default true */
+            is_active?: boolean;
+        };
+        TransporterOutput: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            phone?: string;
+            gstin?: string;
+            is_active?: boolean;
+            row_version?: number;
+        };
+        TransporterOutputPageResponse: {
+            data: components["schemas"]["TransporterOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        TransporterInput: {
+            name: string;
+            /** @default null */
+            phone?: string | null;
+            /** @default null */
+            gstin?: string | null;
+            /** @default true */
+            is_active?: boolean;
+        };
+        TransporterOutputResponse: {
+            data: components["schemas"]["TransporterOutput"];
+        };
+        TransporterUpdate: {
+            row_version: number;
+            name: string;
+            /** @default null */
+            phone?: string | null;
+            /** @default null */
+            gstin?: string | null;
+            /** @default true */
+            is_active?: boolean;
+        };
+        LocationOutput: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+            project?: components["schemas"]["DocumentProject"];
+            address?: string;
+            is_active?: boolean;
+            row_version?: number;
+        };
+        LocationOutputPageResponse: {
+            data: components["schemas"]["LocationOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        LocationCreate: {
+            code: string;
+            name: string;
+            /** @default null */
+            address?: string | null;
+            /** Format: uuid */
+            project_id: string;
+        };
+        LocationOutputResponse: {
+            data: components["schemas"]["LocationOutput"];
+        };
+        LocationUpdate: {
+            name: string;
+            /** @default null */
+            address?: string | null;
+            /** @default true */
+            is_active?: boolean;
+            row_version: number;
+        };
+        LocationRef: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+            project?: components["schemas"]["DocumentProject"];
+        };
+        BalanceOutput: {
+            location?: components["schemas"]["LocationRef"];
+            /** Format: uuid */
+            product_id?: string;
+            product_code?: string;
+            product_name?: string;
+            /** Format: uuid */
+            unit_id?: string;
+            unit_code?: string;
+            quantity?: string;
+        };
+        BalanceOutputPageResponse: {
+            data: components["schemas"]["BalanceOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        MovementOutput: {
+            location?: components["schemas"]["LocationRef"];
+            /** Format: uuid */
+            product_id?: string;
+            product_code?: string;
+            product_name?: string;
+            /** Format: uuid */
+            unit_id?: string;
+            unit_code?: string;
+            quantity?: string;
+            id?: number;
+            weight_kg?: string;
+            balance_after?: string;
+            is_reversal?: boolean;
+            /** Format: date-time */
+            moved_at?: string;
+            /** Format: uuid */
+            document_id?: string;
+            document_number?: string;
+            doc_type?: string;
+            module?: string;
+        };
+        MovementOutputPageResponse: {
+            data: components["schemas"]["MovementOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        VoucherOutput: {
+            document?: components["schemas"]["DocumentOutput"];
+            /** Format: date */
+            voucher_date?: string;
+            location?: components["schemas"]["LocationRef"];
+            issued_to?: string;
+            purpose?: string;
+        };
+        VoucherOutputPageResponse: {
+            data: components["schemas"]["VoucherOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        AdjustmentLine: {
+            /** Format: uuid */
+            product_id: string;
+            /**
+             * Format: uuid
+             * @description Default: the product's unit
+             * @default null
+             */
+            unit_id?: string | null;
+            /** @description Above 0 adds stock, below 0 takes it */
+            quantity: string;
+            /**
+             * @description Default: worked out, if the unit is a weight such as KG or MT
+             * @default null
+             */
+            weight_kg?: string | null;
+        };
+        AdjustmentFields: {
+            /** Format: uuid */
+            location_id: string;
+            /** @default null */
+            remarks?: string | null;
+            /** @description The reason, e.g. Opening stock */
+            purpose: string;
+            items: components["schemas"]["AdjustmentLine"][];
+        };
+        LineOutput: {
+            /** Format: uuid */
+            id?: string;
+            line_no?: number;
+            /** Format: uuid */
+            product_id?: string;
+            product_code?: string;
+            product_name?: string;
+            /** Format: uuid */
+            unit_id?: string;
+            unit_code?: string;
+            quantity?: string;
+            weight_kg?: string;
+        };
+        VoucherDetail: {
+            document?: components["schemas"]["DocumentDetail"];
+            /** Format: date */
+            voucher_date?: string;
+            location?: components["schemas"]["LocationRef"];
+            issued_to?: string;
+            purpose?: string;
+            remarks?: string;
+            items?: components["schemas"]["LineOutput"][];
+        };
+        VoucherDetailResponse: {
+            data: components["schemas"]["VoucherDetail"];
+        };
+        AdjustmentUpdate: {
+            /** Format: uuid */
+            location_id: string;
+            /** @default null */
+            remarks?: string | null;
+            /** @description The reason, e.g. Opening stock */
+            purpose: string;
+            items: components["schemas"]["AdjustmentLine"][];
+            row_version: number;
+        };
+        ProductLineInput: {
+            /** Format: uuid */
+            product_id: string;
+            /**
+             * Format: uuid
+             * @description Default: the product's unit
+             * @default null
+             */
+            unit_id?: string | null;
+            quantity: string;
+            /**
+             * @description Default: worked out, if the unit is a weight such as KG or MT
+             * @default null
+             */
+            weight_kg?: string | null;
+        };
+        IssueFields: {
+            /** Format: uuid */
+            location_id: string;
+            /** @default null */
+            remarks?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            department_id?: string | null;
+            /** @description The person or team that gets the goods */
+            issued_to: string;
+            /** @default null */
+            purpose?: string | null;
+            items: components["schemas"]["ProductLineInput"][];
+        };
+        IssueUpdate: {
+            /** Format: uuid */
+            location_id: string;
+            /** @default null */
+            remarks?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            department_id?: string | null;
+            /** @description The person or team that gets the goods */
+            issued_to: string;
+            /** @default null */
+            purpose?: string | null;
+            items: components["schemas"]["ProductLineInput"][];
+            row_version: number;
+        };
+        VehicleRef: {
+            /** Format: uuid */
+            id?: string;
+            number?: string;
+            kind?: string;
+        };
+        DriverRef: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+        };
+        GateOutput: {
+            vehicle?: components["schemas"]["VehicleRef"];
+            driver?: (Record<string, never> | null) | components["schemas"]["DriverRef"];
+            transporter?: (Record<string, never> | null) | components["schemas"]["TransporterRef"];
+            gross_kg?: string;
+            tare_kg?: string;
+            net_kg?: string;
+            document?: components["schemas"]["DocumentOutput"];
+            /** Format: date-time */
+            arrived_at?: string;
+            /** Format: date-time */
+            departed_at?: string;
+            party?: string;
+            challan_no?: string;
+            material?: string;
+        };
+        GateOutputPageResponse: {
+            data: components["schemas"]["GateOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        GateCreate: {
+            /** Format: uuid */
+            vehicle_id: string;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            driver_id?: string | null;
+            /**
+             * Format: uuid
+             * @description Default: the truck's own
+             * @default null
+             */
+            transporter_id?: string | null;
+            /**
+             * @description Loaded truck on the weighbridge
+             * @default null
+             */
+            gross_kg?: string | null;
+            /**
+             * @description Empty truck on the weighbridge
+             * @default null
+             */
+            tare_kg?: string | null;
+            /**
+             * Format: date-time
+             * @description Default: now
+             * @default null
+             */
+            arrived_at?: string | null;
+            /** @description Who sent the goods */
+            party: string;
+            /** @default null */
+            challan_no?: string | null;
+            /** @default null */
+            material?: string | null;
+            /** @default null */
+            remarks?: string | null;
+            /** Format: uuid */
+            project_id: string;
+        };
+        GateDetail: {
+            vehicle?: components["schemas"]["VehicleRef"];
+            driver?: (Record<string, never> | null) | components["schemas"]["DriverRef"];
+            transporter?: (Record<string, never> | null) | components["schemas"]["TransporterRef"];
+            gross_kg?: string;
+            tare_kg?: string;
+            net_kg?: string;
+            document?: components["schemas"]["DocumentDetail"];
+            /** Format: date-time */
+            arrived_at?: string;
+            /** Format: date-time */
+            departed_at?: string;
+            party?: string;
+            challan_no?: string;
+            material?: string;
+            remarks?: string;
+        };
+        GateDetailResponse: {
+            data: components["schemas"]["GateDetail"];
+        };
+        GateUpdate: {
+            /** Format: uuid */
+            vehicle_id: string;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            driver_id?: string | null;
+            /**
+             * Format: uuid
+             * @description Default: the truck's own
+             * @default null
+             */
+            transporter_id?: string | null;
+            /**
+             * @description Loaded truck on the weighbridge
+             * @default null
+             */
+            gross_kg?: string | null;
+            /**
+             * @description Empty truck on the weighbridge
+             * @default null
+             */
+            tare_kg?: string | null;
+            /**
+             * Format: date-time
+             * @description Default: now
+             * @default null
+             */
+            arrived_at?: string | null;
+            /** @description Who sent the goods */
+            party: string;
+            /** @default null */
+            challan_no?: string | null;
+            /** @default null */
+            material?: string | null;
+            /** @default null */
+            remarks?: string | null;
+            row_version: number;
+        };
+        CustomerRef: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+        };
+        DispatchOutput: {
+            vehicle?: components["schemas"]["VehicleRef"];
+            driver?: (Record<string, never> | null) | components["schemas"]["DriverRef"];
+            transporter?: (Record<string, never> | null) | components["schemas"]["TransporterRef"];
+            gross_kg?: string;
+            tare_kg?: string;
+            net_kg?: string;
+            document?: components["schemas"]["DocumentOutput"];
+            kind?: string;
+            from_location?: (Record<string, never> | null) | components["schemas"]["LocationRef"];
+            to_location?: (Record<string, never> | null) | components["schemas"]["LocationRef"];
+            customer?: (Record<string, never> | null) | components["schemas"]["CustomerRef"];
+            supplier?: (Record<string, never> | null) | components["schemas"]["SupplierRef"];
+            /** @description All lines */
+            readonly weight_kg?: string;
+            /** Format: date */
+            expected_on?: string;
+            /** Format: date-time */
+            dispatched_at?: string;
+            /** Format: date-time */
+            delivered_at?: string;
+        };
+        DispatchOutputPageResponse: {
+            data: components["schemas"]["DispatchOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        DispatchLineInput: {
+            /**
+             * Format: uuid
+             * @description Required, except for INBOUND
+             * @default null
+             */
+            product_id?: string | null;
+            /**
+             * Format: uuid
+             * @description Default: the product's unit
+             * @default null
+             */
+            unit_id?: string | null;
+            quantity: string;
+            /**
+             * @description Default: worked out, if the unit is a weight such as KG or MT
+             * @default null
+             */
+            weight_kg?: string | null;
+            /**
+             * Format: uuid
+             * @description INBOUND only: the line of the purchase order
+             * @default null
+             */
+            po_item_id?: string | null;
+        };
+        DispatchCreate: {
+            /** Format: uuid */
+            vehicle_id: string;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            driver_id?: string | null;
+            /**
+             * Format: uuid
+             * @description Default: the truck's own
+             * @default null
+             */
+            transporter_id?: string | null;
+            /**
+             * @description Loaded truck on the weighbridge
+             * @default null
+             */
+            gross_kg?: string | null;
+            /**
+             * @description Empty truck on the weighbridge
+             * @default null
+             */
+            tare_kg?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            from_location_id?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            to_location_id?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            customer_id?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            purchase_order_id?: string | null;
+            /**
+             * @description Default: the customer's address
+             * @default null
+             */
+            delivery_address?: string | null;
+            /**
+             * Format: date
+             * @default null
+             */
+            expected_on?: string | null;
+            /** @default null */
+            challan_no?: string | null;
+            /** @default null */
+            eway_bill_no?: string | null;
+            /** @default null */
+            lr_no?: string | null;
+            /** @default null */
+            remarks?: string | null;
+            items: components["schemas"]["DispatchLineInput"][];
+            /**
+             * @description CUSTOMER: from_location_id and customer_id. TRANSFER: from_location_id and to_location_id. INBOUND: to_location_id and purchase_order_id.
+             * @enum {string}
+             */
+            kind: "CUSTOMER" | "TRANSFER" | "INBOUND";
+        };
+        DispatchItemOutput: {
+            /** Format: uuid */
+            id?: string;
+            line_no?: number;
+            /** Format: uuid */
+            product_id?: string;
+            product_code?: string;
+            product_name?: string;
+            /** Format: uuid */
+            unit_id?: string;
+            unit_code?: string;
+            quantity?: string;
+            weight_kg?: string;
+            /** Format: uuid */
+            po_item_id?: string;
+            received_quantity?: string;
+            received_weight_kg?: string;
+        };
+        DispatchDetail: {
+            vehicle?: components["schemas"]["VehicleRef"];
+            driver?: (Record<string, never> | null) | components["schemas"]["DriverRef"];
+            transporter?: (Record<string, never> | null) | components["schemas"]["TransporterRef"];
+            gross_kg?: string;
+            tare_kg?: string;
+            net_kg?: string;
+            document?: components["schemas"]["DocumentDetail"];
+            kind?: string;
+            from_location?: (Record<string, never> | null) | components["schemas"]["LocationRef"];
+            to_location?: (Record<string, never> | null) | components["schemas"]["LocationRef"];
+            customer?: (Record<string, never> | null) | components["schemas"]["CustomerRef"];
+            supplier?: (Record<string, never> | null) | components["schemas"]["SupplierRef"];
+            /** @description All lines */
+            readonly weight_kg?: string;
+            /** Format: date */
+            expected_on?: string;
+            /** Format: date-time */
+            dispatched_at?: string;
+            /** Format: date-time */
+            delivered_at?: string;
+            /** Format: uuid */
+            purchase_order_id?: string;
+            purchase_order_number?: string;
+            delivery_address?: string;
+            challan_no?: string;
+            eway_bill_no?: string;
+            lr_no?: string;
+            remarks?: string;
+            received_by?: string;
+            items?: components["schemas"]["DispatchItemOutput"][];
+        };
+        DispatchDetailResponse: {
+            data: components["schemas"]["DispatchDetail"];
+        };
+        CustomerChoice: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+            address?: string;
+        };
+        CustomerChoicePageResponse: {
+            data: components["schemas"]["CustomerChoice"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        ReceivableItem: {
+            /** Format: uuid */
+            po_item_id?: string;
+            /** Format: uuid */
+            product_id?: string;
+            product_code?: string;
+            product_name?: string;
+            /** Format: uuid */
+            unit_id?: string;
+            unit_code?: string;
+            ordered?: string;
+            received?: string;
+            pending?: string;
+        };
+        ReceivableOrder: {
+            /** Format: uuid */
+            id?: string;
+            doc_number?: string;
+            project?: components["schemas"]["DocumentProject"];
+            supplier?: components["schemas"]["SupplierRef"];
+            /** Format: date */
+            expected_delivery?: string;
+            items?: components["schemas"]["ReceivableItem"][];
+        };
+        ReceivableOrderPageResponse: {
+            data: components["schemas"]["ReceivableOrder"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        ReportRow: {
+            key?: string;
+            label?: string;
+            /** @description Only by product */
+            unit_code?: string;
+            /** @description Only by product */
+            quantity?: string;
+            trips?: number;
+            sent_kg?: string;
+            in_transit_kg?: string;
+            received_kg?: string;
+            /** @description Sent less received, only for trucks that arrived */
+            difference_kg?: string;
+        };
+        ReportOutput: {
+            rows?: components["schemas"]["ReportRow"][];
+            trips?: number;
+            sent_kg?: string;
+            in_transit_kg?: string;
+            received_kg?: string;
+            difference_kg?: string;
+        };
+        ReportOutputResponse: {
+            data: components["schemas"]["ReportOutput"];
+        };
+        DispatchUpdate: {
+            /** Format: uuid */
+            vehicle_id: string;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            driver_id?: string | null;
+            /**
+             * Format: uuid
+             * @description Default: the truck's own
+             * @default null
+             */
+            transporter_id?: string | null;
+            /**
+             * @description Loaded truck on the weighbridge
+             * @default null
+             */
+            gross_kg?: string | null;
+            /**
+             * @description Empty truck on the weighbridge
+             * @default null
+             */
+            tare_kg?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            from_location_id?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            to_location_id?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            customer_id?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            purchase_order_id?: string | null;
+            /**
+             * @description Default: the customer's address
+             * @default null
+             */
+            delivery_address?: string | null;
+            /**
+             * Format: date
+             * @default null
+             */
+            expected_on?: string | null;
+            /** @default null */
+            challan_no?: string | null;
+            /** @default null */
+            eway_bill_no?: string | null;
+            /** @default null */
+            lr_no?: string | null;
+            /** @default null */
+            remarks?: string | null;
+            items: components["schemas"]["DispatchLineInput"][];
+            row_version: number;
+        };
+        DeliveredLine: {
+            /** Format: uuid */
+            id: string;
+            received_quantity: string;
+            received_weight_kg: string;
+        };
+        DeliverInput: {
+            row_version: number;
+            received_by: string;
+            items: components["schemas"]["DeliveredLine"][];
+        };
+        GrnOutput: {
+            document?: components["schemas"]["DocumentOutput"];
+            /** Format: date */
+            receipt_date?: string;
+            location?: components["schemas"]["LocationRef"];
+            /** Format: uuid */
+            purchase_order_id?: string;
+            purchase_order_number?: string;
+            supplier?: (Record<string, never> | null) | components["schemas"]["SupplierRef"];
+            /** Format: uuid */
+            dispatch_id?: string;
+            dispatch_number?: string;
+            challan_no?: string;
+        };
+        GrnOutputPageResponse: {
+            data: components["schemas"]["GrnOutput"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        GrnLineInput: {
+            /**
+             * Format: uuid
+             * @description The line of the dispatch if there is one, else of the purchase order
+             */
+            source_item_id: string;
+            /** @description What arrived */
+            quantity: string;
+            /**
+             * @description Part of it that is refused, and does not enter the stock
+             * @default 0
+             */
+            rejected_quantity?: string;
+            /** @default null */
+            reject_reason?: string | null;
+            /**
+             * @description Of what arrived. Default: worked out, if the unit is a weight
+             * @default null
+             */
+            weight_kg?: string | null;
+        };
+        GrnCreate: {
+            /**
+             * Format: uuid
+             * @default null
+             */
+            gate_entry_id?: string | null;
+            /** @default null */
+            challan_no?: string | null;
+            /** @default null */
+            remarks?: string | null;
+            items: components["schemas"]["GrnLineInput"][];
+            /**
+             * Format: uuid
+             * @default null
+             */
+            dispatch_id?: string | null;
+            /**
+             * Format: uuid
+             * @default null
+             */
+            purchase_order_id?: string | null;
+            /**
+             * Format: uuid
+             * @description Required with a purchase order. A dispatch already says where to.
+             * @default null
+             */
+            location_id?: string | null;
+        };
+        GateRef: {
+            /** Format: uuid */
+            id?: string;
+            doc_number?: string;
+            vehicle_number?: string;
+            net_kg?: string;
+        };
+        GrnItemOutput: {
+            /** Format: uuid */
+            id?: string;
+            line_no?: number;
+            /** Format: uuid */
+            product_id?: string;
+            product_code?: string;
+            product_name?: string;
+            /** Format: uuid */
+            unit_id?: string;
+            unit_code?: string;
+            quantity?: string;
+            weight_kg?: string;
+            /** Format: uuid */
+            readonly source_item_id?: string;
+            rejected_quantity?: string;
+            accepted_quantity?: string;
+            reject_reason?: string;
+        };
+        GrnDetail: {
+            document?: components["schemas"]["DocumentDetail"];
+            /** Format: date */
+            receipt_date?: string;
+            location?: components["schemas"]["LocationRef"];
+            /** Format: uuid */
+            purchase_order_id?: string;
+            purchase_order_number?: string;
+            supplier?: (Record<string, never> | null) | components["schemas"]["SupplierRef"];
+            /** Format: uuid */
+            dispatch_id?: string;
+            dispatch_number?: string;
+            challan_no?: string;
+            gate_entry?: (Record<string, never> | null) | components["schemas"]["GateRef"];
+            remarks?: string;
+            items?: components["schemas"]["GrnItemOutput"][];
+        };
+        GrnDetailResponse: {
+            data: components["schemas"]["GrnDetail"];
+        };
+        DispatchDetailPageResponse: {
+            data: components["schemas"]["DispatchDetail"][];
+            meta: components["schemas"]["PageMeta"];
+        };
+        GrnUpdate: {
+            /**
+             * Format: uuid
+             * @default null
+             */
+            gate_entry_id?: string | null;
+            /** @default null */
+            challan_no?: string | null;
+            /** @default null */
+            remarks?: string | null;
+            items: components["schemas"]["GrnLineInput"][];
+            row_version: number;
         };
     };
     responses: {

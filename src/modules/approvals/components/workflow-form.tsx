@@ -24,7 +24,7 @@ import {
 import { APPROVER_TYPES } from "@/modules/approvals/wording";
 import { departmentOptions } from "@/modules/departments/api";
 import { useDepartment } from "@/modules/departments/hooks";
-import { useDocumentTypes } from "@/modules/documents/hooks";
+import { useApprovalTypes } from "@/modules/documents/hooks";
 import { getProject, projectOptions } from "@/modules/projects/api";
 
 type FormApi = UseFormReturn<WorkflowInput, unknown, WorkflowValues>;
@@ -61,7 +61,7 @@ function WorkflowForm({ workflow, onReload }: {
 }) {
   const router = useRouter();
   const toast = useToast();
-  const types = useDocumentTypes();
+  const types = useApprovalTypes();
   const create = useCreateWorkflow();
   const update = useUpdateWorkflow(workflow?.id ?? "");
   const form = useForm<WorkflowInput, unknown, WorkflowValues>({

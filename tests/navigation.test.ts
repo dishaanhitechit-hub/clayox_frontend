@@ -47,6 +47,14 @@ describe("menu", () => {
     );
   });
 
+  it("shows stock and trucks to the people who work with them", () => {
+    expect(labels(false, mine({
+      company: ["transport.create"],
+      projects: [{ project_id: "p1", permissions: ["stock.view", "grns.view", "dispatches.view"] }],
+    }))).toEqual(["Dashboard", "Approvals", "Projects", "Documents", "Stock",
+      "Goods receipts (GRN)", "Dispatches", "Truck report", ...MASTER, "Trucks and drivers"]);
+  });
+
   it("shows buying to someone who may do it in one project only", () => {
     expect(labels(false, mine({
       projects: [{ project_id: "p1", permissions: ["requisitions.view"] }],

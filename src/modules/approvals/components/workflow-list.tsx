@@ -15,7 +15,7 @@ import { words } from "@/lib/words";
 import type { Workflow, WorkflowFilter } from "@/modules/approvals/api";
 import { useWorkflows } from "@/modules/approvals/hooks";
 import { DepartmentName } from "@/modules/departments/components/department-name";
-import { useDocumentTypes } from "@/modules/documents/hooks";
+import { useApprovalTypes } from "@/modules/documents/hooks";
 import { ProjectName } from "@/modules/projects/components/project-name";
 import { formatDay } from "@/utils/format";
 
@@ -27,7 +27,7 @@ const STATES = ["DRAFT", "ACTIVE", "INACTIVE"];
 export function WorkflowList() {
   const { access } = useCompany();
   const params = useListParams(FILTERS);
-  const types = useDocumentTypes().data ?? [];
+  const types = useApprovalTypes().data ?? [];
   const { page, page_size, q } = params.query;
   const type = params.extra.type.slice(0, 40);
   const state = oneOf(STATES, params.extra.state) as "" | "DRAFT" | "ACTIVE" | "INACTIVE";

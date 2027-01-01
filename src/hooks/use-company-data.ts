@@ -9,11 +9,13 @@ import { useCompany } from "@/contexts/company-context";
 /** Modules whose data can change together. */
 export type Area = "projects" | "departments" | "users" | "roles" | "settings"
   | "documents" | "approvals" | "requisitions" | "orders" | "procurement" | "products"
-  | "cost-centres" | "suppliers";
+  | "cost-centres" | "suppliers" | "customers" | "transport" | "stock" | "gate-entries" | "grns"
+  | "goods-issues" | "stock-adjustments" | "dispatches";
 
 /** Everything that shows a document. Any change to one can change all of these. */
 export const DOCUMENT_AREAS: Area[] = [
-  "documents", "approvals", "requisitions", "orders", "procurement",
+  "documents", "approvals", "requisitions", "orders", "procurement", "stock", "gate-entries",
+  "grns", "goods-issues", "stock-adjustments", "dispatches",
 ];
 
 /** The approvals waiting for this person, from all companies. */

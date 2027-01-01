@@ -1,7 +1,8 @@
 import {
   Boxes, Building, Building2, ChartColumn, CircleCheck, ClipboardList, FileText, FolderKanban,
-  House, KeyRound, LayoutDashboard, Network, Package, Settings, ShoppingCart, SlidersHorizontal,
-  Tags, Truck, Users, Workflow, type LucideIcon,
+  House, KeyRound, LayoutDashboard, Network, Package, PackageCheck, PackageMinus, Scale,
+  Settings, ShoppingCart, SlidersHorizontal, Store, Tags, Truck, Users, Warehouse, Weight,
+  Workflow, type LucideIcon, Contact, DoorOpen, Factory, MapPin,
 } from "lucide-react";
 
 import type { Access, Need } from "@/lib/access";
@@ -59,13 +60,53 @@ const GROUPS: NavGroup[] = [
     ],
   },
   {
+    label: "Inventory",
+    icon: Warehouse,
+    items: [
+      { href: "/stock", label: "Stock", icon: Warehouse, needs: ["anywhere:stock.view"] },
+      { href: "/grns", label: "Goods receipts (GRN)", icon: PackageCheck, needs: ["anywhere:grns.view"] },
+      {
+        href: "/goods-issues", label: "Goods issues (GIN)", icon: PackageMinus,
+        needs: ["anywhere:goods_issues.view"],
+      },
+      {
+        href: "/stock-adjustments", label: "Adjustments", icon: Scale,
+        needs: ["anywhere:stock_adjustments.view"],
+      },
+    ],
+  },
+  {
+    label: "Dispatch",
+    icon: Truck,
+    items: [
+      { href: "/dispatches", label: "Dispatches", icon: MapPin, needs: ["anywhere:dispatches.view"] },
+      {
+        href: "/gate-entries", label: "Gate inward", icon: DoorOpen,
+        needs: ["anywhere:gate_entries.view"],
+      },
+      {
+        href: "/dispatch-report", label: "Truck report", icon: Weight,
+        needs: ["anywhere:dispatches.view"],
+      },
+    ],
+  },
+  {
     label: "Master data",
     icon: Boxes,
     items: [
       // Every member may see products and the CC codes they can use.
       { href: "/products", label: "Products", icon: Package, needs: ["member"] },
       { href: "/cost-centres", label: "CC codes", icon: Tags, needs: ["member"] },
-      { href: "/suppliers", label: "Suppliers", icon: Truck, needs: ["suppliers.view"] },
+      { href: "/suppliers", label: "Suppliers", icon: Factory, needs: ["suppliers.view"] },
+      { href: "/customers", label: "Customers", icon: Contact, needs: ["customers.view"] },
+      {
+        href: "/stores", label: "Stores", icon: Store,
+        needs: ["stock_locations.create", "stock_locations.edit"],
+      },
+      {
+        href: "/transport", label: "Trucks and drivers", icon: Truck,
+        needs: ["transport.view", "transport.create", "transport.edit"],
+      },
     ],
   },
   {

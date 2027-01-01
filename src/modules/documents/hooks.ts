@@ -44,3 +44,7 @@ export const useDownloadAttachment = (documentId: string) => useCompanyMutation(
 
 export const useDocumentTypes = () =>
   useCompanyQuery("documents", ["types"], api.listDocumentTypes);
+
+/** Only the types that somebody has to approve. */
+export const useApprovalTypes = () => useCompanyQuery("documents", ["approval-types"],
+  async (id) => (await api.listDocumentTypes(id)).filter((type) => type.needs_approval !== false));

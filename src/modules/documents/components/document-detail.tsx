@@ -11,7 +11,7 @@ import { ApprovalPanel } from "@/modules/approvals/components/approval-panel";
 import { DepartmentName } from "@/modules/departments/components/department-name";
 import type { DocumentRecord } from "@/modules/documents/api";
 import { useDocument } from "@/modules/documents/hooks";
-import { documentHref } from "@/modules/documents/wording";
+import { documentHref, isAboutStock } from "@/modules/documents/wording";
 import { formatAmount, formatDateTime } from "@/utils/format";
 
 import { DocumentFiles } from "./document-files";
@@ -63,7 +63,8 @@ export function DocumentPage({ document, details = [], actions, children, more }
           )],
           ["Department", document.department_id
             && <DepartmentName key="department" id={document.department_id} />],
-          ["Amount", formatAmount(document.amount, document.currency)],
+          ["Amount", !isAboutStock(document.doc_type)
+            && formatAmount(document.amount, document.currency)],
           ...details,
           ["Created", `${document.created_by.full_name}, ${formatDateTime(document.created_at)}`],
         ]} />
@@ -71,7 +72,7 @@ export function DocumentPage({ document, details = [], actions, children, more }
       {children}
       {/* The API says what this person may do with this document now. */}
       <DocumentFiles documentId={document.id} canEdit={document.available_actions.includes("edit")} />
-      <ApprovalHistory documentId={document.id} />
+      {!isAboutStock(document.doc_type) && <ApprovalHistory documentId={document.id} />}
       {more}
       <DocumentRevisions documentId={document.id} />
       <DocumentHistory documentId={document.id} />

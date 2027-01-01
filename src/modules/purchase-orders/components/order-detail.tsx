@@ -120,6 +120,11 @@ function Loaded({ order }: { order: OrderRecord }) {
               header: "Quantity", align: "right", cell: (item) => (
                 <span className="tabular-nums">
                   {formatNumber(item.quantity)} {item.unit_code}
+                  {!isZero(item.received_quantity) && (
+                    <span className="block text-sm text-muted">
+                      {formatNumber(item.received_quantity)} received
+                    </span>
+                  )}
                   {item.issued_quantity !== null && item.issued_quantity !== item.quantity && (
                     <span className="block text-sm text-muted">
                       supplier has {formatNumber(item.issued_quantity)}

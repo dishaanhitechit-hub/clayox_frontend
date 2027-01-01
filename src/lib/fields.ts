@@ -48,3 +48,11 @@ export const optionalPercent = optional(2);
 /** From a date input: "" or "2026-04-01". */
 export const optionalDate = z.string().transform((value) => value || null);
 export const requiredDate = z.string().min(1, REQUIRED);
+
+export const optionalQuantity = optional(3);
+/** Above 0 adds, below 0 takes away. */
+export const signedQuantity = z.string()
+  .transform((value) => value.replaceAll(",", "").replace("−", "-").trim())
+  .refine((value) => value !== "", REQUIRED)
+  .refine((value) => value === "" || /^-?\d{1,15}(\.\d{1,3})?$/.test(value),
+    "Enter a number, such as 100 or -5.5.");

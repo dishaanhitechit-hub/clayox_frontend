@@ -12,7 +12,7 @@ import { EmptyState } from "@/components/ui/states";
 import { useListParams } from "@/hooks/use-list-params";
 import type { DocumentFilter } from "@/modules/documents/api";
 import { useDocuments, useDocumentTypes } from "@/modules/documents/hooks";
-import { ALL_STATUSES, documentHref, statusWords } from "@/modules/documents/wording";
+import { ALL_STATUSES, documentHref, isAboutStock, statusWords } from "@/modules/documents/wording";
 import { formatAmount, formatDate } from "@/utils/format";
 
 import { DocumentStatus } from "./document-status";
@@ -82,7 +82,9 @@ export function DocumentList() {
           {
             header: "Amount", wide: true, align: "right",
             cell: (row) => (
-              <span className="tabular-nums">{formatAmount(row.amount, row.currency)}</span>
+              <span className="tabular-nums">
+                {isAboutStock(row.doc_type) ? "—" : formatAmount(row.amount, row.currency)}
+              </span>
             ),
           },
           { header: "Status", align: "right", cell: (row) => <DocumentStatus status={row.status} /> },

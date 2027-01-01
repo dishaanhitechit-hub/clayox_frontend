@@ -15,7 +15,7 @@ import {
   useDeleteWorkflow, useSetWorkflowActive, useWorkflow,
 } from "@/modules/approvals/hooks";
 import { approverWords, bandWords, completionWords, levelName } from "@/modules/approvals/wording";
-import { useDocumentTypes } from "@/modules/documents/hooks";
+import { useApprovalTypes } from "@/modules/documents/hooks";
 import { formatDay } from "@/utils/format";
 
 import { Scope, WorkflowStatus } from "./workflow-list";
@@ -24,7 +24,7 @@ import { WorkflowPreview } from "./workflow-preview";
 export function WorkflowDetail({ workflowId }: { workflowId: string }) {
   const { access } = useCompany();
   const query = useWorkflow(workflowId);
-  const types = useDocumentTypes().data ?? [];
+  const types = useApprovalTypes().data ?? [];
   const setActive = useSetWorkflowActive(workflowId);
   const remove = useDeleteWorkflow(workflowId);
   const router = useRouter();

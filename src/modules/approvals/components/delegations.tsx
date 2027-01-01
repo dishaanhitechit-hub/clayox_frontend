@@ -24,7 +24,7 @@ import { colleagueOptions, type Delegation } from "@/modules/approvals/api";
 import {
   useCreateDelegation, useDelegations, useEndDelegation,
 } from "@/modules/approvals/hooks";
-import { useDocumentTypes } from "@/modules/documents/hooks";
+import { useApprovalTypes } from "@/modules/documents/hooks";
 import { projectOptions } from "@/modules/projects/api";
 import { ProjectName } from "@/modules/projects/components/project-name";
 import { formatDay, today } from "@/utils/format";
@@ -44,7 +44,7 @@ export function Delegations() {
   const params = useListParams(FILTERS);
   const everyone = access.can("approvals.view") && params.extra.everyone === "yes";
   const query = useDelegations({ page: params.page, ...(everyone && { everyone }) });
-  const types = useDocumentTypes().data ?? [];
+  const types = useApprovalTypes().data ?? [];
   const end = useEndDelegation();
   const toast = useToast();
   const [adding, setAdding] = useState(false);
@@ -133,7 +133,7 @@ function AddDialog({ onClose }: { onClose: () => void }) {
   const { company, access } = useCompany();
   const create = useCreateDelegation();
   const toast = useToast();
-  const types = useDocumentTypes().data ?? [];
+  const types = useApprovalTypes().data ?? [];
   const form = useForm({
     resolver: zodResolver(schema),
     defaultValues: {
