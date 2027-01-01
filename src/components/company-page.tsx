@@ -23,7 +23,7 @@ export function CompanyPage({ needs = [], children }: { needs?: Need[]; children
       <Section>
         <EmptyState title="No company chosen"
           action={me.is_super_admin && <ButtonLink href="/companies">Open companies</ButtonLink>}>
-          {me.is_super_admin ? "Choose a company at the top of the page first."
+          {me.is_super_admin ? "Choose a company in the menu first."
             : "You are not in any active company. Ask your Company Admin to give you access."}
         </EmptyState>
       </Section>

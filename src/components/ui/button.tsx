@@ -7,8 +7,8 @@ const BASE = "inline-flex min-h-10 items-center justify-center gap-2 rounded-md 
   + "text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55";
 
 const STYLES = {
-  primary: "px-3.5 border border-brand-dark bg-linear-to-b from-[#35628f] to-brand text-white hover:to-brand-dark",
-  secondary: "px-3.5 border border-field bg-linear-to-b from-input to-canvas text-ink hover:to-head",
+  primary: "px-3.5 bg-ink text-white hover:bg-ink/85",
+  secondary: "px-3.5 bg-canvas text-ink hover:bg-line",
   danger: "px-3.5 bg-danger text-white hover:bg-danger/90",
   quiet: "px-2 first:-ml-2 last:-mr-2 text-muted hover:bg-canvas hover:text-ink",
 };

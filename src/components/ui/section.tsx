@@ -9,13 +9,14 @@ export function PageHeader({ title, badge, description, actions }: {
   title: string; badge?: ReactNode; description?: ReactNode; actions?: ReactNode;
 }) {
   return (
-    <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
+    // The title bar of the page: it reaches the edges, and stays while the page scrolls.
+    <header className="-mx-4 -mt-4 mb-5 flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-line bg-page px-4 py-2.5 sm:-mx-6 sm:px-6 lg:sticky lg:top-0 lg:z-10 lg:-mt-6 lg:mb-6">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="text-xl font-semibold tracking-tight break-words">{title}</h1>
+          <h1 className="text-lg font-semibold tracking-tight break-words">{title}</h1>
           {badge}
         </div>
-        {description && <div className="mt-0.5 text-muted">{description}</div>}
+        {description && <div className="text-sm text-muted">{description}</div>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>
@@ -26,9 +27,9 @@ export function Section({ title, description, actions, children }: {
   title?: string; description?: ReactNode; actions?: ReactNode; children: ReactNode;
 }) {
   return (
-    <section className="mb-5 rounded-md border border-line bg-surface">
+    <section className="mb-5 overflow-clip rounded-xl border border-line bg-surface">
       {title && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-band px-4 py-2 text-white [--color-muted:#d3dae2]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
           <div>
             <h2 className="font-semibold">{title}</h2>
             {description && <div className="text-sm text-muted">{description}</div>}
@@ -45,10 +46,10 @@ export function Section({ title, description, actions, children }: {
 export function FoldedSection({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <section className="mb-2 rounded-md border border-line bg-surface">
+    <section className="mb-2 overflow-clip rounded-xl border border-line bg-surface">
       <h2>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
-          className="flex w-full items-center justify-between bg-band px-4 py-2 text-white [--color-muted:#d3dae2] text-left font-semibold">
+          className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold -outline-offset-2 hover:bg-menu">
           {title}
           <ChevronDown aria-hidden
             className={cx("size-4 text-muted transition-transform", open && "rotate-180")} />

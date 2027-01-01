@@ -1,34 +1,32 @@
 @import "tailwindcss";
-@import "@fontsource-variable/public-sans/wght.css";
+@import "@fontsource-variable/inter/wght.css";
 
 @theme {
-  --radius-md: 0.125rem;
-  --radius-lg: 0.125rem;
-  --radius-xl: 0.125rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
 
-  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Page behind the panels, title bars and table heads, and the menu. */
-  --color-page: #c6c3b9;
-  --color-band: #2f4a68;
-  --color-head: #b9b4a7;
-  --color-menu: #22374d;
-  --color-canvas: #cfcbc0;
-  --color-surface: #dbd8ce;
-  --color-input: #f1eddf;
-  --color-ink: #1b1b19;
-  --color-muted: #48453d;
-  --color-line: #a9a497;
-  --color-field: #6f6a5e;
-  --color-brand: #1f4468;
-  --color-brand-dark: #152f49;
-  --color-brand-soft: #c3ced6;
-  --color-danger: #961b12;
-  --color-danger-soft: #e6c8c1;
-  --color-warn: #6f4200;
-  --color-warn-soft: #e6d6a4;
-  --color-ok: #1b5e33;
-  --color-ok-soft: #c9dcc9;
+  /* White pages, a light grey menu, black main buttons. Blue only marks things. */
+  --color-page: #ffffff;
+  --color-menu: #f8f8f8;
+  --color-canvas: #f3f3f3;
+  --color-surface: #ffffff;
+  --color-input: #f5f5f5;
+  --color-ink: #171717;
+  --color-muted: #5c5c5c;
+  --color-line: #e6e6e6;
+  --color-field: #8f8f8f;
+  --color-brand: #0b6bcb;
+  --color-brand-dark: #0a4b8f;
+  --color-brand-soft: #e6f1fc;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdebe9;
+  --color-warn: #8a4b00;
+  --color-warn-soft: #fdf2d8;
+  --color-ok: #17693a;
+  --color-ok-soft: #e3f5e9;
 }
 
 @layer base {

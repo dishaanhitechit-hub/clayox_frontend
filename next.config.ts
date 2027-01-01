@@ -13,6 +13,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // At the left it would cover the account button.
+  devIndicators: { position: "bottom-right" },
   // Next.js cuts longer uploads short, and the request then never ends. Keep this
   // above the backend's MAX_UPLOAD_MB (20), so that the API is the one to refuse.
   experimental: { proxyClientMaxBodySize: "25mb" },

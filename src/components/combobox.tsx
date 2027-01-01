@@ -60,17 +60,17 @@ export function Combobox({
           }}
           placeholder={placeholder} aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
-          className="min-h-10 w-full rounded-md border border-field bg-input py-1.5 pr-10 text-ink pl-3 text-ellipsis lg:min-h-9 placeholder:text-muted aria-invalid:border-danger disabled:bg-canvas disabled:text-muted" />
+          className="min-h-10 w-full rounded-md border border-line bg-input hover:border-field py-1.5 pr-10 text-ink pl-3 text-ellipsis lg:min-h-9 placeholder:text-muted aria-invalid:border-danger disabled:bg-canvas disabled:text-muted" />
         <ComboboxButton aria-label="Show the list"
           className="absolute inset-y-0 right-0 px-3 text-muted">
           <ChevronsUpDown className="size-4" aria-hidden />
         </ComboboxButton>
       </div>
       <ComboboxOptions anchor={{ to: "bottom start", gap: 4 }}
-        className="z-50 max-h-64! w-max max-w-80 min-w-(--input-width) overflow-y-auto rounded-md border border-line bg-surface py-1 shadow-lg">
+        className="z-50 max-h-64! w-max max-w-80 min-w-(--input-width) overflow-y-auto rounded-lg border border-line bg-surface py-1 shadow-lg">
         {options.map((option) => (
           <ComboboxOption key={option.value} value={option}
-            className="group flex items-start gap-2 px-3 py-2 data-focus:bg-brand-soft">
+            className="group flex items-start gap-2 px-3 py-2 data-focus:bg-canvas">
             <Check className="invisible mt-1 size-4 shrink-0 text-brand group-data-selected:visible" aria-hidden />
             <span className="min-w-0">
               <span className="block break-words">{option.label}</span>

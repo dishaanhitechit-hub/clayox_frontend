@@ -18,7 +18,7 @@ export function SelectFilter({ label, all, options, value, onChange }: {
 }) {
   return (
     <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}
-      className="min-h-10 max-w-full rounded-md border border-field bg-input px-3 text-sm lg:min-h-9">
+      className="min-h-10 max-w-full rounded-md border border-line bg-input hover:border-field px-3 text-sm lg:min-h-9">
       <option value="">{all}</option>
       {options.map((option) => (
         <option key={option.value} value={option.value}>{option.label}</option>

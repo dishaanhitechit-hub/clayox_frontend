@@ -34,7 +34,7 @@ export function ProcurementOverview() {
       {!data && query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && (
         <div aria-busy={query.isPlaceholderData}>
-          <div className="mb-5 flex flex-wrap gap-x-16 gap-y-6">
+          <div className="mb-5 grid gap-4 sm:grid-cols-2">
             {seesRequisitions && (
               <Figure label="Requisitions still to order" total={data.requisitions_to_order}
                 href={link("/requisitions", { convertible: "yes" })} />
@@ -44,7 +44,7 @@ export function ProcurementOverview() {
                 href={link("/purchase-orders", { state: "APPROVED" })} />
             )}
           </div>
-          <div className="grid items-start gap-x-12 lg:grid-cols-2">
+          <div className="grid items-start gap-x-4 lg:grid-cols-2">
             {seesRequisitions && (
               <Totals title="Requisitions" rows={data.requisitions} currency={data.currency}
                 href={(state) => link("/requisitions", { state })} />
@@ -62,7 +62,7 @@ export function ProcurementOverview() {
 
 function Figure({ label, total, href }: { label: string; total: number; href: string }) {
   return (
-    <Link href={href} className="group">
+    <Link href={href} className="group rounded-xl border border-line bg-surface p-4 hover:bg-menu">
       <span className="block text-2xl font-semibold tabular-nums">{total}</span>
       <span className="text-sm text-muted group-hover:text-ink group-hover:underline">{label}</span>
     </Link>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildAccess, type MyPermissions } from "@/lib/access";
-import { isCurrent, visibleNavigation } from "@/lib/navigation";
+import { currentGroup, isCurrent, visibleNavigation } from "@/lib/navigation";
 
 const mine = (change: Partial<MyPermissions> = {}): MyPermissions => ({
   is_super_admin: false, is_company_admin: false, company: [], projects: [], ...change,
@@ -62,6 +62,13 @@ describe("menu", () => {
   it("leaves out company parts while no company is chosen", () => {
     expect(labels(true, null)).toEqual(["Dashboard", "Approvals", "Companies"]);
     expect(labels(false, null)).toEqual(["Dashboard", "Approvals"]);
+  });
+
+  it("opens the module of the page on screen, and the first one for other pages", () => {
+    const groups = visibleNavigation(buildAccess(false, mine()));
+    expect(currentGroup(groups, "/documents/1")?.label).toBe("Projects");
+    expect(currentGroup(groups, "/products/units")?.label).toBe("Master data");
+    expect(currentGroup(groups, "/profile")?.label).toBe("Home");
   });
 
   it("marks the current part, also on its record pages", () => {

@@ -3,20 +3,19 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
 const TONES = {
-  ok: "bg-ok",
-  off: "bg-field",
-  brand: "bg-brand",
-  warn: "bg-warn",
-  danger: "bg-danger",
+  ok: "bg-ok-soft text-ok",
+  off: "bg-canvas text-muted",
+  brand: "bg-brand-soft text-brand-dark",
+  warn: "bg-warn-soft text-warn",
+  danger: "bg-danger-soft text-danger",
 };
 
-/** The words carry the meaning. The dot only helps to find them. */
+/** The words carry the meaning. The colour only helps to find them. */
 export function Badge({ tone = "off", children }: {
   tone?: keyof typeof TONES; children: ReactNode;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 align-middle text-sm font-normal whitespace-nowrap">
-      <span className={cx("size-1.5 rounded-full", TONES[tone])} aria-hidden />
+    <span className={cx("inline-flex items-center rounded-full px-2 py-0.5 align-middle text-xs font-medium whitespace-nowrap", TONES[tone])}>
       {children}
     </span>
   );

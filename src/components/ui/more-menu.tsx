@@ -16,7 +16,7 @@ export function MoreMenu({ items }: {
         <Ellipsis className="size-5" aria-hidden />
       </MenuButton>
       <MenuItems anchor={{ to: "bottom end", gap: 4 }}
-        className="z-30 min-w-44 rounded-md border border-line bg-surface p-1 shadow-lg outline-none">
+        className="z-30 min-w-44 rounded-lg border border-line bg-surface p-1 shadow-lg outline-none">
         {shown.map(({ label, onClick }) => (
           <MenuItem key={label}>
             {/* The closing menu takes the focus back first, so that a dialog can then have it. */}

@@ -9,6 +9,7 @@ import { Table } from "@/components/data-table";
 import { useMe } from "@/contexts/auth-context";
 import { useCompany, useCompanyState } from "@/contexts/company-context";
 import { useInboxCount } from "@/modules/approvals/hooks";
+import { SetupSteps } from "@/modules/dashboard/components/setup-steps";
 import { useProjects } from "@/modules/projects/hooks";
 import { plural } from "@/utils/format";
 
@@ -47,7 +48,8 @@ function CompanyDashboard() {
   const projects = useProjects(PROJECTS);
   const waiting = useInboxCount();
   return (
-    <>
+    <div className="mx-auto max-w-4xl">
+      <SetupSteps />
       {waiting !== undefined && (
         <p className="mb-5">
           {waiting === 0 ? <span className="text-muted">Nothing is waiting for you.</span> : (
@@ -80,6 +82,6 @@ function CompanyDashboard() {
           ]} />
         )}
       </Section>
-    </>
+    </div>
   );
 }

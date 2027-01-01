@@ -30,9 +30,9 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
       <table className="w-full text-left">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-line bg-head text-sm">
+          <tr className="border-b border-line bg-menu text-sm text-muted">
             {columns.map((column) => (
-              <th key={column.header} scope="col" className={cx("py-1.5 font-semibold", look(column))}>
+              <th key={column.header} scope="col" className={cx("py-2 font-medium", look(column))}>
                 {column.header}
               </th>
             ))}
@@ -40,9 +40,9 @@ export function Table<T>({ caption, rows, columns, rowKey }: {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="border-b border-line last:border-0 even:bg-canvas">
+            <tr key={rowKey(row)} className="border-b border-line last:border-0 hover:bg-menu">
               {columns.map((column) => (
-                <td key={column.header} className={cx("py-2 align-middle", look(column))}>
+                <td key={column.header} className={cx("py-2.5 align-middle", look(column))}>
                   {column.cell(row)}
                 </td>
               ))}
@@ -89,7 +89,7 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
   const [showFilters, setShowFilters] = useState(filtered);
 
   return (
-    <section className="rounded-md border border-line bg-surface">
+    <section className="overflow-clip rounded-xl border border-line bg-surface">
       {(searchLabel || withStatus || filters) && (
       <div className="flex flex-wrap gap-2 border-b border-line px-4 py-3">
         {searchLabel && (
@@ -98,7 +98,7 @@ export function DataTable<T>({ query, params, searchLabel, withStatus = true, fi
         {withStatus && (
           <select aria-label="Status" value={params.status}
             onChange={(event) => change({ status: event.target.value as StatusFilter })}
-            className="min-h-10 rounded-md border border-field bg-input px-3 text-sm lg:min-h-9">
+            className="min-h-10 rounded-md border border-line bg-input hover:border-field px-3 text-sm lg:min-h-9">
             <option value="all">Active and inactive</option>
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
@@ -180,7 +180,7 @@ function SearchBox({ label, value, onChange }: {
       <Search className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted" aria-hidden />
       <input type="search" value={text} maxLength={100} placeholder={label}
         onChange={(event) => setText(event.target.value)}
-        className="min-h-10 w-full rounded-md border border-field bg-input lg:min-h-9 pr-3 pl-9 text-sm placeholder:text-muted" />
+        className="min-h-10 w-full rounded-md border border-line bg-input hover:border-field lg:min-h-9 pr-3 pl-9 text-sm placeholder:text-muted" />
     </label>
   );
 }
